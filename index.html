@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Secure Online Clipboard</title>
     <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
     <div class="head">
         <span class="title">Secure Online Clipboard - Home Page - Clipboard Page</span>
@@ -12,13 +14,13 @@
             <button class="tools" id="help" onclick="window.location.href='/help';">Help</button>
         </div>
     </div>
-    <marquee style="font-family: monospace; font-size: 17px;">Welcome to the Secure Online 
+    <marquee style="font-family: monospace; font-size: 17px;">Welcome to the Secure Online
         Clipboard website!
-        By using this website, <b>you agree to the <a href="/help">Privacy Policy</a>, the 
-        <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a></b> of this website. 
-        See the <b><a href="/help">Help Page</a></b> for more details. 
-        Your feedback is very valuable. 
-        Give your valuable feedback to help this website to work even better 
+        By using this website, <b>you agree to the <a href="/help">Privacy Policy</a>, the
+            <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a></b> of this website.
+        See the <b><a href="/help">Help Page</a></b> for more details.
+        Your feedback is very valuable.
+        Give your valuable feedback to help this website to work even better
         in the <a href="/feedback">Feedback Page</a>.
     </marquee>
     <hr class="line">
@@ -34,7 +36,8 @@
                 <span class="secHead">Sender Section</span>
             </div>
             <hr class="line">
-            <span class="heading">NOTE: Fill the following sections: Section - I, Section - II and Section - III in the Sender Section 
+            <span class="heading">NOTE: Fill the following sections: Section - I, Section - II and Section - III in the
+                Sender Section
                 before you press the Send Text button.
                 The fields marked with <span style="color: red">*</span> are required fields.
             </span>
@@ -42,87 +45,83 @@
             <hr class="line">
             <span class="heading">Section - I:</span>
             <br><br>
-            <form method = "POST" onsubmit = "sendClipBoard(event)">
-                <label for="sendText" class = "listObj">Enter the text that has to be sent (max 2500 characters)
+            <form method="POST" onsubmit="sendClipBoard(event)">
+                <label for="sendText" class="listObj">Enter the text that has to be sent (max 2500 characters)
                     <br>
                     <b>NOTE: Some text must be sent. It can't be empty and it can't contain only whitespaces.</b>
                     <span style="color: red">*</span></label>
                 <br>
-                
-                <textarea required name="sendText" 
-                class = "longListObj" rows="11" cols="88" maxlength="2500"
-                oninput= "if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
-                placeholder="Enter Text here" id="sendContent"></textarea>
+
+                <textarea required name="sendText" class="longListObj" rows="11" cols="88" maxlength="2500"
+                    oninput="if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
+                    placeholder="Enter Text here" id="sendContent"></textarea>
                 <br>
                 <div id="charCount" align="right"></div>
                 <br>
 
-                <label for="sendPass" class = "listObj">
+                <label for="sendPass" class="listObj">
                     Enter the Sender's Passcode (max 64 characters)
                     <span style="color: red">*</span>
                     <br>
-                    <b style="font-size: 14px;">NOTE: If you press the Show Password button 
-                        the password that you have typed is visible for 5.5 seconds. During the view time, editing 
-                        is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
+                    <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                        the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                        is disabled to prevent accidental changes. After that the password is hidden and you can edit
+                        again.
                     </b>
                 </label>
                 <br>
-                
-                <input required name="sendPass" class="listObj" type="password" maxlength="64" 
-                oninput= "if(this.value.length>64){this.value = this.value.slice(0,64)}" 
-                placeholder="Enter the password here" id="sendPassword">
-                
+
+                <input required name="sendPass" class="listObj" type="password" maxlength="64"
+                    oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}"
+                    placeholder="Enter the password here" id="sendPassword">
+
                 <button type="button" onclick="showPassword1()" class="actionObj" id="showPwd1">Show Password</button>
                 <br><br>
                 <hr class="line">
                 <span class="heading">Section - II:</span>
                 <br><br>
-                <span class="heading"> For the sections Section - II and Section - III you can either enter your 
-                  own values or even ask the system for a recommendation based on the message that you are going to send.
-                  <br>
-                  <b>NOTE: The recommendation feature DOES NOT use any sort of AI Tools. It is purely based on 
-                    the words present in your message i.e., this is a heuristic based recommendation. 
-                    For giving this recommendation, the message is NOT sent to any server. 
-                    The recommendation given may be inaccurate as well because the recommendation is 
-                    heuristic based recommendation i.e., only based on the words present 
-                    in the message. So manually check them and 
-                    edit according to your needs before sending.</b>
+                <span class="heading"> For the sections Section - II and Section - III you can either enter your
+                    own values or even ask the system for a recommendation based on the message that you are going to
+                    send.
+                    <br>
+                    <b>NOTE: The recommendation feature DOES NOT use any sort of AI Tools. It is purely based on
+                        the words present in your message i.e., this is a heuristic based recommendation.
+                        For giving this recommendation, the message is NOT sent to any server.
+                        The recommendation given may be inaccurate as well because the recommendation is
+                        heuristic based recommendation i.e., only based on the words present
+                        in the message. So manually check them and
+                        edit according to your needs before sending.</b>
                 </span>
                 <br><br>
-                <button type="button" class="actionObj" id="recommend-me-button" 
-                onclick="recommendMe()">Generate Recommendations</button>
+                <button type="button" class="actionObj" id="recommend-me-button" onclick="recommendMe()">Generate
+                    Recommendations</button>
                 <br><br>
-                <label for="Timer" class="listObj">How long do you want the message to be accessible? 
-                    The max allowed time is 23 hrs 59 mins 59 secs (Fill the hours in the first box, 
+                <label for="Timer" class="listObj">How long do you want the message to be accessible?
+                    The max allowed time is 23 hrs 59 mins 59 secs (Fill the hours in the first box,
                     Minutes in the second box and Seconds in the Third box)<br>
                     <b>NOTE: All the three boxes (hours, minutes and seconds) should be filled before sending.
-                      Time To Live (TTL) determines how long your clipboard will be available. After the selected duration
-                      ends, your clipboard will be permanently deleted for enhanced security. 
-                      If you set the TTL of less than 30 seconds then the TTL would be set to 30 seconds. 
-                      <br>
-                      See the <a href='/help'>Help Page</a> for more details.</b>
+                        Time To Live (TTL) determines how long your clipboard will be available. After the selected
+                        duration
+                        ends, your clipboard will be permanently deleted for enhanced security.
+                        If you set the TTL of less than 30 seconds then the TTL would be set to 30 seconds.
+                        <br>
+                        See the <a href='/help'>Help Page</a> for more details.</b>
                     <span style="color: red">*</span></label>
                 <br>
-                
+
                 <div class="timeEntry">
 
-                    <input type="number" class="ttlObj" min="0" max="23" required
-                    oninput="if(this.value>=23){this.value=23}
+                    <input type="number" class="ttlObj" min="0" max="23" required oninput="if(this.value>=23){this.value=23}
                     else if(this.value<=0){this.value=0}
-                    else{this.value = Math.round(this.value)}"
-                    placeholder="Hours" step="1" id="sendTTLHours">
+                    else{this.value = Math.round(this.value)}" placeholder="Hours" step="1" id="sendTTLHours">
                     <br>
-                    <input type="number" class="ttlObj" min="0" max="59" required
-                    oninput="if(this.value>=59){this.value=59}
+                    <input type="number" class="ttlObj" min="0" max="59" required oninput="if(this.value>=59){this.value=59}
                     else if(this.value<=0){this.value=0}
-                    else{this.value = Math.round(this.value)}"
-                    placeholder="Minutes" step="1" id="sendTTLMinutes">
+                    else{this.value = Math.round(this.value)}" placeholder="Minutes" step="1" id="sendTTLMinutes">
                     <br>
-                    <input type="number" class="ttlObj" min="0" max="59" required
-                    oninput="if(this.value>=59){this.value=59}
+                    <input type="number" class="ttlObj" min="0" max="59" required oninput="if(this.value>=59){this.value=59}
                     else if(this.value<=0){this.value=0}
-                    else{this.value = Math.round(this.value)}"
-                    placeholder="Seconds" step="1" id="sendTTLSeconds">
+                    else{this.value = Math.round(this.value)}" placeholder="Seconds" step="1" id="sendTTLSeconds">
 
                 </div>
 
@@ -130,41 +129,43 @@
                 <hr class="line">
                 <span class="heading">Section - III:</span>
                 <br><br>
-                
+
                 <span class="heading">Extra Privacy features:</span>
                 <br><br>
-                
-                <label for="readkTimes" class="listObj">Make the message sent retrievable only for how many times? (max 2049) 
-                    If you don't want to set this then enter the value as 0. i.e., 0 means unlimited read count is allowed.
+
+                <label for="readkTimes" class="listObj">Make the message sent retrievable only for how many times? (max
+                    2049)
+                    If you don't want to set this then enter the value as 0. i.e., 0 means unlimited read count is
+                    allowed.
                     <span style="color: red">*</span></label>
                 <br>
-                <input type="number" min="0" max="2049" name="readkTimes" class="listObj" 
-                required step="1" placeholder="Enter how many times"
-                oninput="if(this.value>=2049){this.value=2049}else if(this.value<=0){this.value=0}
+                <input type="number" min="0" max="2049" name="readkTimes" class="listObj" required step="1"
+                    placeholder="Enter how many times" oninput="if(this.value>=2049){this.value=2049}else if(this.value<=0){this.value=0}
                 else{this.value = Math.round(this.value)}" id="readKTimes">
                 <br><br>
 
-                <label for="deleteDoc" class="listObj">Delete the document in the database 
-                    after how many wrong password attempts? (max 100) If you don't want to set this then enter the value as 0.
+                <label for="deleteDoc" class="listObj">Delete the document in the database
+                    after how many wrong password attempts? (max 100) If you don't want to set this then enter the value
+                    as 0.
                     i.e., 0 means unlimited number of wrong password attempts are allowed.
                     <span style="color: red">*</span></label>
                 <br>
-                <input type="number" min = "0" max = "100" name="deleteDoc" class="listObj" required
-                oninput="if(this.value>=100){this.value=100}else if(this.value<=0){this.value=0}
-                else{this.value = Math.round(this.value)}" step="1"
-                placeholder="Enter how many times" id = "passwordKTimes">
+                <input type="number" min="0" max="100" name="deleteDoc" class="listObj" required oninput="if(this.value>=100){this.value=100}else if(this.value<=0){this.value=0}
+                else{this.value = Math.round(this.value)}" step="1" placeholder="Enter how many times"
+                    id="passwordKTimes">
                 <br><br>
-                <label for="updatekTimes" class="listObj">Make the message sent updatable only for how many times? (max 2049) 
+                <label for="updatekTimes" class="listObj">Make the message sent updatable only for how many times? (max
+                    2049)
                     If you want read-only then enter the value as 0.
                     <span style="color: red">*</span>
                     <br>
-                    <b>NOTE: Update count must always be less than or equal to the Read count value. 
-                        This rule applies only when you are setting the read count value to some finite value and not as unlimited. 
+                    <b>NOTE: Update count must always be less than or equal to the Read count value.
+                        This rule applies only when you are setting the read count value to some finite value and not as
+                        unlimited.
                     </b></label>
                 <br>
-                <input type="number" min="0" max="2049" name="updatekTimes" class="listObj" 
-                required step="1" placeholder="Enter how many times"
-                oninput="if(this.value>=2049){this.value=2049}else if(this.value<=0){this.value=0}
+                <input type="number" min="0" max="2049" name="updatekTimes" class="listObj" required step="1"
+                    placeholder="Enter how many times" oninput="if(this.value>=2049){this.value=2049}else if(this.value<=0){this.value=0}
                 else{this.value = Math.round(this.value)}" id="updateKTimes">
                 <br><br>
                 <button class="actionObj" id="send1">Send Text</button>
@@ -175,35 +176,32 @@
                 <br><br>
                 <label for="sendCode" class="listObj">Your send code (clipboard ID) is:</label>
                 <br>
-                <input type="number" class="listObj" 
-                placeholder="Get the Clipboard ID here"
-                readonly id="sendCode" name="sendCode">
+                <input type="number" class="listObj" placeholder="Get the Clipboard ID here" readonly id="sendCode"
+                    name="sendCode">
                 <br>
-                <button type="button" onclick = "copyFn2()" class="actionObj" id="copy2">Copy Clipboard ID</button>
+                <button type="button" onclick="copyFn2()" class="actionObj" id="copy2">Copy Clipboard ID</button>
                 <br><br>
                 <label for="revokeCode" class="listObj">Your revoke ID is:
-                  <br>
-                  <b>NOTE: This ID is important if you want to do the Instant Deletion of your clipboard. 
-                    You can do that in the Revoke Tab.</b>
+                    <br>
+                    <b>NOTE: This ID is important if you want to do the Instant Deletion of your clipboard.
+                        You can do that in the Revoke Tab.</b>
                 </label>
                 <br>
-                <input type="number" class="listObj" 
-                placeholder="Get the Revoke ID here"
-                readonly id="revokeCode" name="revokeCode">
+                <input type="number" class="listObj" placeholder="Get the Revoke ID here" readonly id="revokeCode"
+                    name="revokeCode">
                 <br>
-                <button type = "button" onclick = "copyFn3()" class="actionObj" id="copy3">Copy Revoke ID</button>
+                <button type="button" onclick="copyFn3()" class="actionObj" id="copy3">Copy Revoke ID</button>
                 <br><br>
                 <label for="ownerCode" class="listObj">Your owner ID is:
-                  <br>
-                  <b>NOTE: This ID is important if you want to see the message and meta data of your clipboard. 
-                    You can do that in the Owner tab.</b>
+                    <br>
+                    <b>NOTE: This ID is important if you want to see the message and meta data of your clipboard.
+                        You can do that in the Owner tab.</b>
                 </label>
                 <br>
-                <input type="number" class="listObj" 
-                placeholder="Get the Owner ID here"
-                readonly id="ownerCode" name="ownerCode">
+                <input type="number" class="listObj" placeholder="Get the Owner ID here" readonly id="ownerCode"
+                    name="ownerCode">
             </form>
-            <button onclick = "copyFn4()" class="actionObj" id="copy4">Copy Owner ID</button>
+            <button onclick="copyFn4()" class="actionObj" id="copy4">Copy Owner ID</button>
             <br><br>
             <hr class="line">
             <div class="divSecHead">
@@ -215,14 +213,16 @@
             <button class="actionObj" id="feedback2" onclick="window.location.href='/feedback';">Send Feedback</button>
             <br>
             <span class="heading">See the source code of this website:</span>
-            <button class="actionObj" id="code2" onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+            <button class="actionObj" id="code2"
+                onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
                 Source Code</button>
             <br>
             <span class="heading">Go back to the Welcome Page:</span>
             <button class="actionObj" id="welcome2" onclick="window.location.href='/welcome';">Welcome Page</button>
             <br><br>
-            <span class="heading">By using this website you agree to the 
-                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a> 
+            <span class="heading">By using this website you agree to the
+                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                    href="/help">License Terms</a>
                 of it.</span>
             <br><br>
         </div>
@@ -232,34 +232,34 @@
             </div>
             <hr class="line">
             <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.
-                The field marked with <span style="color: red">**</span> is required only when you want to update the content 
+                The field marked with <span style="color: red">**</span> is required only when you want to update the
+                content
                 of the clipboard by pressing the <b>Update Text</b> button</span>
             <br>
             <hr class="line">
             <span class="heading">Retrieval Section:</span>
             <br><br>
             <form method="POST" onsubmit="retreiveClipBoard(event)">
-                <label for="retCode" class = "listObj">Enter the clipboard ID(12 - digit)
+                <label for="retCode" class="listObj">Enter the clipboard ID(12 - digit)
                     <span style="color: red">*</span></label>
                 <br>
 
-                <input name="retCode" type="number" required 
-                placeholder="Enter clipboard ID here" class="listObj" id="clipID"></input>
+                <input name="retCode" type="number" required placeholder="Enter clipboard ID here" class="listObj"
+                    id="clipID"></input>
                 <br><br>
 
-                <label for="retPass" class = "listObj">Enter the password (max 64 characters)
+                <label for="retPass" class="listObj">Enter the password (max 64 characters)
                     <span style="color: red">*</span></label>
-                    <br>
-                    <b style="font-size: 14px;">NOTE: If you press the Show Password button 
-                        the password that you have typed is visible for 5.5 seconds. During the view time, editing 
-                        is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
-                    </b>
+                <br>
+                <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                    the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                    is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
+                </b>
                 <br>
 
-                <input name="retPass" type="password" required 
-                placeholder="Enter the password here" class="listObj" 
-                oninput= "if(this.value.length>64){this.value = this.value.slice(0,64)}"
-                id="clipPass" maxlength="64">
+                <input name="retPass" type="password" required placeholder="Enter the password here" class="listObj"
+                    oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}" id="clipPass"
+                    maxlength="64">
                 </input>
 
                 <button type="button" onclick="showPassword2()" class="actionObj" id="showPwd2">Show Password</button>
@@ -267,7 +267,7 @@
                 <br>
 
                 <button class="actionObj" id="retreive1">Retrieve Text</button>
-                
+
                 <input type="reset" class="actionObj" id="reset2">
                 <br>
 
@@ -277,31 +277,29 @@
                 <label for="resultObj" class="listObj">Retrieved Text:</label>
                 <br>
 
-                <textarea rows="11" cols="88" name="resultObj" readonly 
-                    placeholder="Your retrieved text will be shown here" 
-                    class = "longListObj" id="output"></textarea>
-             </form>
-                <br><br>
-                <label for="updateText" class = "listObj">Enter the updated text (max 2500 characters)
-                    <span style="color: red">**</span>
-                    <br>
-                    <b>NOTE: If you are updating the clipboard's content then some text must be there to update. 
-                        It can't be empty and it can't contain only whitespaces.</b>
-                    </label>
+                <textarea rows="11" cols="88" name="resultObj" readonly
+                    placeholder="Your retrieved text will be shown here" class="longListObj" id="output"></textarea>
+            </form>
+            <br><br>
+            <label for="updateText" class="listObj">Enter the updated text (max 2500 characters)
+                <span style="color: red">**</span>
                 <br>
-                
-                <textarea required name="updateText" 
-                class = "longListObj" rows="11" cols="88" maxlength="2500"
-                oninput= "if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
-                placeholder="Enter Text here" id="updateContent"></textarea>
-                <br>
-                <div id="charCount2" align="right"></div>
-                <br>
-        
-            <button onclick = "updateClipboard(event)" class="actionObj" id="update">Update Text</button>
-            <button onclick = "copyFn()" class="actionObj" id="copy1">Copy Retrieved Text</button>
+                <b>NOTE: If you are updating the clipboard's content then some text must be there to update.
+                    It can't be empty and it can't contain only whitespaces.</b>
+            </label>
             <br>
-            <button onclick = "downloadTxtFile()" class="actionObj" id="write1">
+
+            <textarea required name="updateText" class="longListObj" rows="11" cols="88" maxlength="2500"
+                oninput="if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
+                placeholder="Enter Text here" id="updateContent"></textarea>
+            <br>
+            <div id="charCount2" align="right"></div>
+            <br>
+
+            <button onclick="updateClipboard(event)" class="actionObj" id="update">Update Text</button>
+            <button onclick="copyFn()" class="actionObj" id="copy1">Copy Retrieved Text</button>
+            <br>
+            <button onclick="downloadTxtFile()" class="actionObj" id="write1">
                 Download Retrieved Text as Text File</button>
             <br><br>
             <hr class="line">
@@ -314,14 +312,16 @@
             <button class="actionObj" id="feedback3" onclick="window.location.href='/feedback';">Send Feedback</button>
             <br>
             <span class="heading">See the source code of this website:</span>
-            <button class="actionObj" id="code3" onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+            <button class="actionObj" id="code3"
+                onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
                 Source Code</button>
             <br>
             <span class="heading">Go back to the Welcome Page:</span>
             <button class="actionObj" id="welcome3" onclick="window.location.href='/welcome';">Welcome Page</button>
             <br><br>
-            <span class="heading">By using this website you agree to the 
-                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a> 
+            <span class="heading">By using this website you agree to the
+                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                    href="/help">License Terms</a>
                 of it.</span>
             <br><br>
         </div>
@@ -335,37 +335,36 @@
             <br>
             <hr class="line">
             <form method="POST" onsubmit="revokeClipBoard(event)">
-                <label for="retCode" class = "listObj">Enter the clipboard ID(12 - digit)
+                <label for="retCode" class="listObj">Enter the clipboard ID(12 - digit)
                     <span style="color: red">*</span></label>
                 <br>
 
-                <input name="retCode" type="number" required 
-                placeholder="Enter clipboard ID here" class="listObj" id="clipID2"></input>
+                <input name="retCode" type="number" required placeholder="Enter clipboard ID here" class="listObj"
+                    id="clipID2"></input>
                 <br><br>
 
-                <label for="retPass" class = "listObj">Enter the password (max 64 characters)
+                <label for="retPass" class="listObj">Enter the password (max 64 characters)
                     <span style="color: red">*</span></label>
-                    <br>
-                    <b style="font-size: 14px;">NOTE: If you press the Show Password button 
-                        the password that you have typed is visible for 5.5 seconds. During the view time, editing 
-                        is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
-                    </b>
+                <br>
+                <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                    the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                    is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
+                </b>
                 <br>
 
-                <input name="retPass" type="password" required 
-                placeholder="Enter the password here" class="listObj" 
-                oninput= "if(this.value.length>64){this.value = this.value.slice(0,64)}"
-                id="clipPass2" maxlength="64">
+                <input name="retPass" type="password" required placeholder="Enter the password here" class="listObj"
+                    oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}" id="clipPass2"
+                    maxlength="64">
                 </input>
                 <button type="button" onclick="showPassword3()" class="actionObj" id="showPwd3">Show Password</button>
                 <br>
 
-                <label for="revCode" class = "listObj">Enter the revoke ID(12 - digit)
+                <label for="revCode" class="listObj">Enter the revoke ID(12 - digit)
                     <span style="color: red">*</span></label>
                 <br>
 
-                <input name="revCode" type="number" required 
-                placeholder="Enter Revoke ID here" class="listObj" id="revokeID"></input>
+                <input name="revCode" type="number" required placeholder="Enter Revoke ID here" class="listObj"
+                    id="revokeID"></input>
                 <br><br>
 
                 <button class="actionObj" id="revoke-button">Instant Delete Clipboard</button>
@@ -381,14 +380,16 @@
             <button class="actionObj" id="feedback1" onclick="window.location.href='/feedback';">Send Feedback</button>
             <br>
             <span class="heading">See the source code of this website:</span>
-            <button class="actionObj" id="code1" onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+            <button class="actionObj" id="code1"
+                onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
                 Source Code</button>
             <br>
             <span class="heading">Go back to the Welcome Page:</span>
             <button class="actionObj" id="welcome1" onclick="window.location.href='/welcome';">Welcome Page</button>
             <br><br>
-            <span class="heading">By using this website you agree to the 
-                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a> 
+            <span class="heading">By using this website you agree to the
+                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                    href="/help">License Terms</a>
                 of it.</span>
             <br><br>
         </div>
@@ -398,188 +399,206 @@
             </div>
             <hr class="line">
             <div class="tabs">
-              <button onclick="showLoginSection()" class="actionObj" id="loginTab">Login</button>
-              <button onclick="showResultSection()" class="actionObj" id="resultTab">Result</button>
+                <button onclick="showLoginSection()" class="actionObj" id="loginTab">Login</button>
+                <button onclick="showResultSection()" class="actionObj" id="resultTab">Result</button>
             </div>
             <div class="field" id="loginSectionComponent">
-              <div class="divSecHead">
-                <span class="secHead">Login Tab</span>
-              </div>
-              <hr class="line">
-              <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.
-              <br>
-              <hr class="line">
-              <!---Code Continues -->
-              <form method="POST" onsubmit="ownerOfClipBoard(event)">
-                <label for="retCode" class = "listObj">Enter the clipboard ID(12 - digit)
-                    <span style="color: red">*</span></label>
-                <br>
-
-                <input name="retCode" type="number" required 
-                placeholder="Enter clipboard ID here" class="listObj" id="clipID3"></input>
-                <br><br>
-
-                <label for="retPass" class = "listObj">Enter the password (max 64 characters)
-                    <span style="color: red">*</span></label>
+                <div class="divSecHead">
+                    <span class="secHead">Login Tab</span>
+                </div>
+                <hr class="line">
+                <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required
+                    fields.
                     <br>
-                    <b style="font-size: 14px;">NOTE: If you press the Show Password button 
-                        the password that you have typed is visible for 5.5 seconds. During the view time, editing 
-                        is disabled to prevent accidental changes. After that the password is hidden and you can edit again.
-                    </b>
-                <br>
+                    <hr class="line">
+                    <!---Code Continues -->
+                    <form method="POST" onsubmit="ownerOfClipBoard(event)">
+                        <label for="retCode" class="listObj">Enter the clipboard ID(12 - digit)
+                            <span style="color: red">*</span></label>
+                        <br>
 
-                <input name="retPass" type="password" required 
-                placeholder="Enter the password here" class="listObj" 
-                oninput= "if(this.value.length>64){this.value = this.value.slice(0,64)}"
-                id="clipPass3" maxlength="64">
-                </input>
-                <button type="button" onclick="showPassword4()" class="actionObj" id="showPwd4">Show Password</button>
-                <br><br>
+                        <input name="retCode" type="number" required placeholder="Enter clipboard ID here"
+                            class="listObj" id="clipID3"></input>
+                        <br><br>
 
-                <label for="ownerCode" class = "listObj">Enter the owner ID(12 - digit)
-                    <span style="color: red">*</span></label>
-                <br>
+                        <label for="retPass" class="listObj">Enter the password (max 64 characters)
+                            <span style="color: red">*</span></label>
+                        <br>
+                        <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                            the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                            is disabled to prevent accidental changes. After that the password is hidden and you can
+                            edit again.
+                        </b>
+                        <br>
 
-                <input name="ownerCode" type="number" required 
-                placeholder="Enter Owner ID here" class="listObj" id="ownerID"></input>
-                <br><br>
+                        <input name="retPass" type="password" required placeholder="Enter the password here"
+                            class="listObj" oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}"
+                            id="clipPass3" maxlength="64">
+                        </input>
+                        <button type="button" onclick="showPassword4()" class="actionObj" id="showPwd4">Show
+                            Password</button>
+                        <br><br>
 
-                <button class="actionObj" id="owner-button">See Clipboard Details</button>
-              </form>
-              <br><br>
-              <hr class="line">
-              <div class="divSecHead">
-                  <span class="secHead">Links</span>
-              </div>
-              <hr class="line">
-              <br>
-              <span class="heading">Send Feedback to the developer:</span>
-              <button class="actionObj" id="feedback4" onclick="window.location.href='/feedback';">Send Feedback</button>
-              <br>
-              <span class="heading">See the source code of this website:</span>
-              <button class="actionObj" id="code4" onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
-                  Source Code</button>
-              <br>
-              <span class="heading">Go back to the Welcome Page:</span>
-              <button class="actionObj" id="welcome4" onclick="window.location.href='/welcome';">Welcome Page</button>
-              <br><br>
-              <span class="heading">By using this website you agree to the 
-                  <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a> 
-                  of it.</span>
-              <br><br>
+                        <label for="ownerCode" class="listObj">Enter the owner ID(12 - digit)
+                            <span style="color: red">*</span></label>
+                        <br>
+
+                        <input name="ownerCode" type="number" required placeholder="Enter Owner ID here" class="listObj"
+                            id="ownerID"></input>
+                        <br><br>
+
+                        <button class="actionObj" id="owner-button">See Clipboard Details</button>
+                    </form>
+                    <br><br>
+                    <hr class="line">
+                    <div class="divSecHead">
+                        <span class="secHead">Links</span>
+                    </div>
+                    <hr class="line">
+                    <br>
+                    <span class="heading">Send Feedback to the developer:</span>
+                    <button class="actionObj" id="feedback4" onclick="window.location.href='/feedback';">Send
+                        Feedback</button>
+                    <br>
+                    <span class="heading">See the source code of this website:</span>
+                    <button class="actionObj" id="code4"
+                        onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+                        Source Code</button>
+                    <br>
+                    <span class="heading">Go back to the Welcome Page:</span>
+                    <button class="actionObj" id="welcome4" onclick="window.location.href='/welcome';">Welcome
+                        Page</button>
+                    <br><br>
+                    <span class="heading">By using this website you agree to the
+                        <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                            href="/help">License Terms</a>
+                        of it.</span>
+                    <br><br>
             </div>
             <div class="field" id="resultSectionComponent">
-              <div class="divSecHead">
-                <span class="secHead">Result Tab</span>
-              </div>
-              <hr class="line">
-              <label for="showClipID" class = "listObj">The clipboard ID is:</label>
-              <br>
-              <input name="showClipID" type="number" readonly 
-              placeholder="Get clipboard ID here" class="listObj" id="showClipID"></input>
-              <br><br>
+                <div class="divSecHead">
+                    <span class="secHead">Result Tab</span>
+                </div>
+                <hr class="line">
+                <label for="showClipID" class="listObj">The clipboard ID is:</label>
+                <br>
+                <input name="showClipID" type="number" readonly placeholder="Get clipboard ID here" class="listObj"
+                    id="showClipID"></input>
+                <br><br>
 
-              <label for="showClipMsg" class = "listObj">The message is:</label>
-              <br>
-              <textarea readonly name="showClipMsg" 
-                class = "longListObj" rows="11" cols="88" maxlength="2500"
-                oninput= "if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
-                placeholder="Enter Text here" id="showClipMsg"></textarea>
-              <br><br>
+                <label for="showClipMsg" class="listObj">The message is:</label>
+                <br>
+                <textarea readonly name="showClipMsg" class="longListObj" rows="11" cols="88" maxlength="2500"
+                    oninput="if(this.value.length>2500){this.value = this.value.slice(0,2500)}"
+                    placeholder="Enter Text here" id="showClipMsg"></textarea>
+                <br><br>
 
-              <label for="showTTL" class = "listObj">The clipboard's lifetime(in seconds) is:</label>
-              <br>
-              <input name="showTTL" type="number" readonly 
-              placeholder="Get clipboard TTL here" class="listObj" id="showClipTTL"></input>
-              <br><br>
+                <label for="showTTL" class="listObj">The clipboard's lifetime(in seconds) is:</label>
+                <br>
+                <input name="showTTL" type="number" readonly placeholder="Get clipboard TTL here" class="listObj"
+                    id="showClipTTL"></input>
+                <br><br>
 
-              <label for="showClipDate" class = "listObj">The clipboard expires At: (The shown time will be in UTC Time Zone)</label>
-              <br>
-              <input name="showClipDate" type="text" readonly 
-              placeholder="Get clipboard Expiration date and time here" class="listObj" id="showClipDate"></input>
-              <br><br>
+                <label for="showClipDate" class="listObj">The clipboard expires At: (The shown time will be in UTC Time
+                    Zone)</label>
+                <br>
+                <input name="showClipDate" type="text" readonly
+                    placeholder="Get clipboard Expiration date and time here" class="listObj" id="showClipDate"></input>
+                <br><br>
 
-              <label for="showClipRC" class = "listObj">The clipboard has been read for the following number of times: (will show 
-                0 if the max Read count count limit value is set to unlimited i.e., 0 has been entered for that field 
-                while creating the clipboard)</label>
-              <br>
-              <input name="showClipRC" type="number" readonly 
-              placeholder="Get clipboard Read count here" class="listObj" id="showClipRC"></input>
-              <br><br>
+                <label for="showClipRC" class="listObj">The clipboard has been read for the following number of times:
+                    (will show
+                    0 if the max Read count count limit value is set to unlimited i.e., 0 has been entered for that
+                    field
+                    while creating the clipboard)</label>
+                <br>
+                <input name="showClipRC" type="number" readonly placeholder="Get clipboard Read count here"
+                    class="listObj" id="showClipRC"></input>
+                <br><br>
 
-              <label for="showClipMRC" class = "listObj">The clipboard allows read operation for the following number of times: (will show 
-                0 if the max Read count count limit value is set to unlimited i.e., 0 has been entered for this field 
-                while creating the clipboard)</label>
-              <br>
-              <input name="showClipMRC" type="number" readonly 
-              placeholder="Get clipboard Max Read Count limit here" class="listObj" id="showClipMRC"></input>
-              <br><br>
+                <label for="showClipMRC" class="listObj">The clipboard allows read operation for the following number of
+                    times: (will show
+                    0 if the max Read count count limit value is set to unlimited i.e., 0 has been entered for this
+                    field
+                    while creating the clipboard)</label>
+                <br>
+                <input name="showClipMRC" type="number" readonly placeholder="Get clipboard Max Read Count limit here"
+                    class="listObj" id="showClipMRC"></input>
+                <br><br>
 
-              <label for="showClipWPC" class = "listObj">The clipboard received wrong password for 
-                the following number of times: (will show 
-                0 if the max Wrong Password count limit value is set to unlimited i.e., 0 has been entered for that field 
-                while creating the clipboard)</label>
-              <br>
-              <input name="showClipWPC" type="number" readonly 
-              placeholder="Get clipboard Wrong Password Attempt Count here" class="listObj" id="showClipWPC"></input>
-              <br><br>
+                <label for="showClipWPC" class="listObj">The clipboard received wrong password for
+                    the following number of times: (will show
+                    0 if the max Wrong Password count limit value is set to unlimited i.e., 0 has been entered for that
+                    field
+                    while creating the clipboard)</label>
+                <br>
+                <input name="showClipWPC" type="number" readonly
+                    placeholder="Get clipboard Wrong Password Attempt Count here" class="listObj"
+                    id="showClipWPC"></input>
+                <br><br>
 
-              <label for="showClipMWPC" class = "listObj">The clipboard allows wrong password attempts for 
-                the following number of times: (will show 
-                0 if the max Wrong Password count limit value is set to unlimited i.e., 0 has been entered for this field 
-                while creating the clipboard)</label>
-              <br>
-              <input name="showClipMWPC" type="number" readonly 
-              placeholder="Get clipboard Max Wrong Password Attempt Count here" class="listObj" id="showClipMWPC"></input>
-              <br><br>
+                <label for="showClipMWPC" class="listObj">The clipboard allows wrong password attempts for
+                    the following number of times: (will show
+                    0 if the max Wrong Password count limit value is set to unlimited i.e., 0 has been entered for this
+                    field
+                    while creating the clipboard)</label>
+                <br>
+                <input name="showClipMWPC" type="number" readonly
+                    placeholder="Get clipboard Max Wrong Password Attempt Count here" class="listObj"
+                    id="showClipMWPC"></input>
+                <br><br>
 
-              <label for="showClipUC" class = "listObj">The clipboard has been updated for 
-                the following number of times: </label>
-              <br>
-              <input name="showClipUC" type="number" readonly 
-              placeholder="Get clipboard Update Count here" class="listObj" id="showClipUC"></input>
-              <br><br>
+                <label for="showClipUC" class="listObj">The clipboard has been updated for
+                    the following number of times: </label>
+                <br>
+                <input name="showClipUC" type="number" readonly placeholder="Get clipboard Update Count here"
+                    class="listObj" id="showClipUC"></input>
+                <br><br>
 
-              <label for="showClipMUC" class = "listObj">The clipboard can be updated only for a maximum of 
-                the following number of times: </label>
-              <br>
-              <input name="showClipMUC" type="number" readonly 
-              placeholder="Get clipboard Max Update Count here" class="listObj" id="showClipMUC"></input>
-              <br><br>
+                <label for="showClipMUC" class="listObj">The clipboard can be updated only for a maximum of
+                    the following number of times: </label>
+                <br>
+                <input name="showClipMUC" type="number" readonly placeholder="Get clipboard Max Update Count here"
+                    class="listObj" id="showClipMUC"></input>
+                <br><br>
 
-              <label for="showClipRID" class = "listObj">The Revoke ID is: </label>
-              <br>
-              <input name="showClipRID" type="number" readonly 
-              placeholder="Get Revoke ID of the clipboard here" class="listObj" id="showClipRID"></input>
-              <br><br>
+                <label for="showClipRID" class="listObj">The Revoke ID is: </label>
+                <br>
+                <input name="showClipRID" type="number" readonly placeholder="Get Revoke ID of the clipboard here"
+                    class="listObj" id="showClipRID"></input>
+                <br><br>
 
-              <label for="showClipOID" class = "listObj">The Owner ID is:</label>
-              <br>
-              <input name="showClipOID" type="number" readonly 
-              placeholder="Get Owner ID of the clipboard here" class="listObj" id="showClipOID"></input>
-              <br><br>
-              <hr class="line">
-              <div class="divSecHead">
-                  <span class="secHead">Links</span>
-              </div>
-              <hr class="line">
-              <br>
-              <span class="heading">Send Feedback to the developer:</span>
-              <button class="actionObj" id="feedback5" onclick="window.location.href='/feedback';">Send Feedback</button>
-              <br>
-              <span class="heading">See the source code of this website:</span>
-              <button class="actionObj" id="code5" onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
-                  Source Code</button>
-              <br>
-              <span class="heading">Go back to the Welcome Page:</span>
-              <button class="actionObj" id="welcome5" onclick="window.location.href='/welcome';">Welcome Page</button>
-              <br><br>
-              <span class="heading">By using this website you agree to the 
-                  <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a> 
-                  of it.</span>
-              <br><br>
+                <label for="showClipOID" class="listObj">The Owner ID is:</label>
+                <br>
+                <input name="showClipOID" type="number" readonly placeholder="Get Owner ID of the clipboard here"
+                    class="listObj" id="showClipOID"></input>
+                <br><br>
+                <hr class="line">
+                <div class="divSecHead">
+                    <span class="secHead">Links</span>
+                </div>
+                <hr class="line">
+                <br>
+                <span class="heading">Send Feedback to the developer:</span>
+                <button class="actionObj" id="feedback5" onclick="window.location.href='/feedback';">Send
+                    Feedback</button>
+                <br>
+                <span class="heading">See the source code of this website:</span>
+                <button class="actionObj" id="code5"
+                    onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+                    Source Code</button>
+                <br>
+                <span class="heading">Go back to the Welcome Page:</span>
+                <button class="actionObj" id="welcome5" onclick="window.location.href='/welcome';">Welcome Page</button>
+                <br><br>
+                <span class="heading">By using this website you agree to the
+                    <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                        href="/help">License Terms</a>
+                    of it.</span>
+                <br><br>
             </div>
         </div>
-    <script src="script.js"></script>
+        <script src="script.js"></script>
 </body>
+
 </html>

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Secure Online Clipboard</title>
     <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
     <div class="head">
         <span class="title">Secure Online Clipboard - Feedback Page</span>
@@ -12,35 +14,35 @@
             <button class="tools" id="help" onclick="window.location.href='/home';">Home</button>
         </div>
     </div>
-    <marquee style="font-family: monospace; font-size: 17px;">Welcome to the Secure Online 
+    <marquee style="font-family: monospace; font-size: 17px;">Welcome to the Secure Online
         Clipboard website!
-        By using this website, <b>you agree to the <a href="/help">Privacy Policy</a>, the 
-        <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a></b> of this website. 
-        See the <b><a href="/help">Help Page</a></b> for more details. 
-        Your feedback is very valuable. 
-        Give your valuable feedback to help this website to work even better 
+        By using this website, <b>you agree to the <a href="/help">Privacy Policy</a>, the
+            <a href="/help">Terms of Service</a> and the <a href="/help">License Terms</a></b> of this website.
+        See the <b><a href="/help">Help Page</a></b> for more details.
+        Your feedback is very valuable.
+        Give your valuable feedback to help this website to work even better
         in the <a href="/feedback">Feedback Page</a>.
     </marquee>
     <hr class="line">
     <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.</span>
     <br>
     <hr class="line">
-    <div class = "container2">
+    <div class="container2">
         <form method="POST" onsubmit="sendFeedback(event)">
-            <label class="listObj" for="feedback">Enter the feedback that you would like to 
+            <label class="listObj" for="feedback">Enter the feedback that you would like to
                 give (max 1000 characters)<span style="color: red">*</span></label>
             <br><br>
-            <textarea required name="feedback" class="longListObj"
-                rows="15" cols="88" maxlength="1000"
-                oninput= "if(this.value.length>1000){this.value = this.value.slice(0,1000)}"
+            <textarea required name="feedback" class="longListObj" rows="15" cols="88" maxlength="1000"
+                oninput="if(this.value.length>1000){this.value = this.value.slice(0,1000)}"
                 placeholder="Enter Text here..." id="feedback"></textarea>
             <br>
             <button class="actionObj" id="feedback-button">Send Feedback</button>
         </form>
         <br>
-        <span class="heading">By using this website you agree to the 
+        <span class="heading">By using this website you agree to the
             Terms of Service, Privacy Policy and the License Terms of it.</span>
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>
