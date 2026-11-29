@@ -1028,25 +1028,28 @@ async function connectDB() {
                       // User has entered the wrong password
                       if (rec.maxWrongPwdCount > 0) {
                         // If user has opted for it, then do the wrong password count increment
-                        if (rec.wrongPwdCount + 1 >= rec.maxWrongPwdCount) {
+                        rec = await cb.findOneAndUpdate({
+                          clipBoardID: clipID,
+                          wrongPwdCount: {$lt: rec.maxWrongPwdCount}
+                        },
+                          {$inc: {wrongPwdCount: 1}},
+                          {returnDocument: 'after'}
+                        )
+                        if (!rec || rec.wrongPwdCount > rec.maxWrongPwdCount) {
                           await cb.deleteOne({ clipBoardID: clipID })
-                          // Analytics of number of clipboards deleted based on wrong
-                          // password count is collected
-                          await ab.updateOne({ param: "clipboardsDeletedBasedOnWrongPasswordCount" },
-                            { $inc: { count: 1 } }, { upsert: true })
-                          res.writeHead(400, { 'content-type': 'text/plain' })
-                          res.end()
-                          return
                         }
-                        else {
-                          await cb.updateOne({ clipBoardID: clipID },
-                            {
-                              $inc: { wrongPwdCount: 1 }
-                            })
-                          res.writeHead(400, { 'content-type': 'text/plain' })
-                          res.end()
-                          return
+                        else if(rec.wrongPwdCount === rec.maxWrongPwdCount){
+                          // Delete the clipboard record
+                          await cb.deleteOne({clipBoardID: clipID})
+                          //Increment the analytics counter
+                          await ab.updateOne({
+                            param: "clipboardsDeletedBasedOnWrongPasswordCount"},
+                            {$inc: {count: 1}},
+                            {upsert: true})
                         }
+                        res.writeHead(400, { 'content-type': 'text/plain' })
+                        res.end()
+                        return                      
                       }
                       else {
                         res.writeHead(400, { 'content-type': 'text/plain' })
