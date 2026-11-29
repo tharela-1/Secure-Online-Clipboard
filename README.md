@@ -8,7 +8,7 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.1)  
+Project Timeline: May 14, 2026 - Nov 30, 2026 (for version 1.6.2)  
 
 # Features:
 1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID and owner ID. The revoke ID and owner ID need not be unique.
@@ -29,7 +29,7 @@ Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.1)
 16. Welcome Page and Page Not Found Page are also present
 17. Tab System is used in the clipboard page to have a clean UI layout - This helps avoiding long website in case of mobile view and having a clear layout and avoids lot of text in the same window in case of a desktop view
 18. Basic anonymous usage analytics such as Number of clipboards generated, Number of reads, Number of updates, Number of clipboards deleted based on read count and wrong password attempts count and Number of clipboards deleted based on manual deletion to improve the reliability and performance of this website.
-19. Concurrency handling has been implemented in read operations for read count based deletion and wrong password count based deletion and this concurrency handling has been implemented in update operations for update count using MongoDB atomic functions like findOneAndUpdate(). Also race condition for clipboard ID has been handled by giving unique indexing for clipboard ID column and using a while loop and exception handling mechanism to ensure that unique clipboard IDs are generated properly.
+19. Concurrency handling has been implemented in read operations for read count based deletion and wrong password count based deletion and this concurrency handling has been implemented in update operations for update count and wrong password in update flow using MongoDB atomic functions like findOneAndUpdate(). Also race condition for clipboard ID has been handled by giving unique indexing for clipboard ID column and using a while loop with bounded retries mechanism and exception handling mechanism to ensure that unique clipboard IDs are generated properly.
 20. Clipboards are automatically made inaccessible immediately after their expiry time, even though the deletion from the database may take some time.
 21. Layered Heuristic based Recommendation feature has been added in the sender section to give recommended values for the users for the TTL, maximum Read count, maximum wrong password count and maximum update count. Users can edit the recommended values as well according to their needs.
 22. Instant deletion of the clipboard feature has been given to let the users delete their clipboard immediately by using their clipboard ID, password and revoke ID. Race conditions in Revoke operations has been handled by using the atomic operations like findOneAndDelete().
@@ -76,7 +76,7 @@ Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.1)
 
 *Ver 1.6.1:* This is the nineteenth version of this project. In this version minor bug fixes have been done. If a clipboard can't be given a unique ID at the time of creation, then it retries for the configured number of times then if its still not able to give then it gives a HTTP 503 status code (Service Unavailable) error to the user. But before this version it was keep on trying indefinitely. Now this bug has been fixed.
 
+*Ver 1.6.2:* This is the twentieth version of this project. In this version the concurrency handling has been done for wrong password count in update operations. This version makes the completion of concurrency handling across all the end points in this project.
 # Limitations:
-1. Race conditions have not been handled for wrong password count during the update operations.
-2. Caching has not been implemented so all the requests go to DB directly.
-3. To give the recommendations for the TTL, maximum read count, maximum wrong password attempt count and maximum update count Heuristic Rule-based recommendation system is used. So the generated information may sometimes be inaccurate.
+1. Caching has not been implemented so all the requests will go to the database directly.
+2. To give the recommendations for the TTL, maximum read count, maximum wrong password attempt count and maximum update count Heuristic Rule-based recommendation system is used. So the generated information may sometimes be inaccurate.
