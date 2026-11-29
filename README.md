@@ -8,7 +8,7 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.0)  
+Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.1)  
 
 # Features:
 1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID and owner ID. The revoke ID and owner ID need not be unique.
@@ -35,8 +35,8 @@ Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.0)
 22. Instant deletion of the clipboard feature has been given to let the users delete their clipboard immediately by using their clipboard ID, password and revoke ID. Race conditions in Revoke operations has been handled by using the atomic operations like findOneAndDelete().
 23. Users will get alert messages when the user's internet get disconnected and presses any button that involves connection with the database.
 24. The owner of the clipboard can see the message and the meta data of the website by going to the owner tab and entering the clipboard ID, password and owner ID. If all these are found to be correct then the owner can see the message and meta data of the clipboard but not password and encryption related details. Here also the race condition has been handled for wrong password attempts using MongoDB atomic operations findOneAndUpdate(). Necessary backend TTL validation has been done in the Owner section to the make the expired clipboard inaccessible even if it takes some time for the expired document to get deleted from the database.
-25. IP Level Rate Limiting has been implemented. Dual Layer Rate Limiting of 3 req / 5 sec + 4 req / 8 sec for Create clipboard, Update Clipboard and Send Feedback and Single Layer Rate Limiting of 3 req / 3 sec has been implemented for the Read Clipboard, Instant Delete(Revoke) Clipboard and Owner Section operations. 
-
+25. IP Level Rate Limiting has been implemented. Dual Layer Rate Limiting of 3 req / 5 sec + 4 req / 8 sec for Create clipboard, Update Clipboard and Send Feedback and Single Layer Rate Limiting of 3 req / 3 sec has been implemented for the Read Clipboard, Instant Delete(Revoke) Clipboard and Owner Section operations.
+26. If a clipboard can't be given a unique ID at the time of creation, then it retries for the configured number of times then if its still not able to give then it gives a HTTP 503 status code (Service Unavailable) error to the user.
 # Versions:
 *Ver 1.0.0*: It is the basic version of the project. Only some of the features listed above are implemented. But user has to calculate the TTL in seconds and enter it. Users can enter upto 1000 characters per clipboard.  
 
@@ -73,6 +73,8 @@ Project Timeline: May 14, 2026 - Nov 29, 2026 (for version 1.6.0)
 *Ver 1.5.2:* This is the seventeenth version of this project. In this version, the backend validation of the message sent in feedback is done better and now it does not acccept any empty string or string that contains only whitespaces. There must be atleast one non-space character to send the feedback message.
 
 *Ver 1.6.0:* This is the eighteenth version of this project. In this version Rate Limiting for all the end points have been implemented. Also major and minor bug fixes have been done. IP Level Rate Limiting has been implemented. Dual Layer Rate Limiting of 3 req / 5 sec + 4 req / 8 sec for Create clipboard, Update Clipboard and Send Feedback and Single Layer Rate Limiting of 3 req / 3 sec has been implemented for the Read Clipboard, Instant Delete(Revoke) Clipboard and Owner Section operations. Bug related to Owner section deletion of clipboard at the nth wrong password attempt has been fixed. Then in the Recommendation System, there was a bug regarding the recommendation of source code which has also been fixed.
+
+*Ver 1.6.1:* This is the nineteenth version of this project. In this version minor bug fixes have been done. If a clipboard can't be given a unique ID at the time of creation, then it retries for the configured number of times then if its still not able to give then it gives a HTTP 503 status code (Service Unavailable) error to the user. But before this version it was keep on trying indefinitely. Now this bug has been fixed.
 
 # Limitations:
 1. Race conditions have not been handled for wrong password count during the update operations.
