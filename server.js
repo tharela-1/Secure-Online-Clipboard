@@ -691,6 +691,7 @@ async function connectDB() {
                   res.end()
                   return
                 }
+                let retries = 0
                 let cond = true
                 while (cond) {
                   try {
@@ -730,7 +731,13 @@ async function connectDB() {
                     return
                   }
                   catch (err) {
-                    if (err.code === 11000) {
+                    if (err.code === 11000) { // Error code if unique condition not satisfied
+                      retries++;
+                      if(retries >= process.env.RETRY_LIMIT){
+                        res.writeHead(503, { "Content-Type": "text/plain" })
+                        res.end()
+                        return
+                      }
                     }
                     else {
                       res.writeHead(500, { "Content-Type": "text/plain" })

@@ -194,6 +194,9 @@ only white spaces.")
         alert("Error 500 - Some DB or Server error might have occurred. Please try later.\
 \nAlso please check your internet connection!")
       }
+      else if(response.status === 503){
+        alert("Error 503 - Service Unavailable\nPlease try after some time.")
+      }
       else {
         alert("Connection Error")
       }
