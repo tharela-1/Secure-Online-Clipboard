@@ -545,14 +545,15 @@ function recommendMe() {
     /*
    Heuristic Recommendation - Priority Order:
    1. OTP KeyWords -- TTL between 1 min and 2 min, only 1 read count, max of 2 wrong password attempts and no updates allowed
-   2. Password Keywords -- TTL between 2 min and 5 min, 1 - 3 read count, max of 3 - 5 wrong password attempts and no updates allowed
-   3. Banking Keywords -- TTL between 5 min and 10 min, 1 - 3 read count, max of 3 wrong password attempts and max 1 updates allowed
-   4. ID Keywords -- TTL between 8 min and 15 min, 2 - 5 read count, max of 5 wrong password attempts and max 1 updates allowed
-   5. Email ID -- TTL between 12 min and 20 min, 2 - 5 read count, max of 5 wrong password attempts and max 1 updates allowed
-   6. Usernames -- TTL between 20 min and 30 min, 6 - 10 read count, max of 10 - 15 wrong password attempts and max 2 updates allowed
-   7. Meeting notes -- TTL between 40 min and 4 hrs , 20 - 50 read count, max of 60 - 75 wrong password attempts and max 4 - 5 updates allowed
-   8. Source Code -- TTL between 2 hrs and 6 hrs , 10 - 25 read count, max of 80 - 100 wrong password attempts and max 5 - 10 updates allowed
-   9. General Chat -- TTL is set to 23 hrs 59 min 59 sec, unlimited read count, unlimited wrong password count, 100 - 150 updates allowed
+   2. Hex String Key Patterns -- TTL between 2 min and 3 min, only 1 read count, max of 2 wrong password attempts and 1 updates allowed
+   3. Password Keywords -- TTL between 2 min and 5 min, 1 - 3 read count, max of 3 - 5 wrong password attempts and no updates allowed
+   4. Banking Keywords -- TTL between 5 min and 10 min, 1 - 3 read count, max of 3 wrong password attempts and max 1 updates allowed
+   5. ID Keywords -- TTL between 8 min and 15 min, 2 - 5 read count, max of 5 wrong password attempts and max 1 updates allowed
+   6. Email ID -- TTL between 12 min and 20 min, 2 - 5 read count, max of 5 wrong password attempts and max 1 updates allowed
+   7. Usernames -- TTL between 20 min and 30 min, 6 - 10 read count, max of 10 - 15 wrong password attempts and max 2 updates allowed
+   8. Meeting notes -- TTL between 40 min and 4 hrs , 20 - 50 read count, max of 60 - 75 wrong password attempts and max 4 - 5 updates allowed
+   9. Source Code -- TTL between 2 hrs and 6 hrs , 10 - 25 read count, max of 80 - 100 wrong password attempts and max 5 - 10 updates allowed
+   10. General Chat -- TTL is set to 23 hrs 59 min 59 sec, unlimited read count, unlimited wrong password count, 100 - 150 updates allowed
    */
 
 
@@ -565,6 +566,9 @@ function recommendMe() {
       'secure-pin', 'secure_pin', 'security code', 'security_code', 'security-code', 'one_time',
       'one time', 'one-time', 'secure', 'security'
     ]
+
+    // Key pattern regex are the next priority
+    let keyPatternRegex = /^(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{24}|[0-9a-fA-F]{32}|[0-9a-fA-F]{48}|[0-9a-fA-F]{64}|[0-9a-fA-F]{128})$/
 
     // Passwords are next priority
     let passwordKeywords = ['password', 'pwd', 'passwd', 'pass word', 'passcode', 'pass code', 'secret code',
@@ -612,6 +616,7 @@ function recommendMe() {
 
     // Now checking each condition
     let otpCond = false
+    let keyPatternCond = false
     let passCond = false
     let bankCond = false
     let idCond = false
@@ -626,6 +631,14 @@ function recommendMe() {
       if (message.includes(otpKeywords[i])) {
         otpCond = true
         break
+      }
+    }
+
+    // hex chars key like pattern detector
+    let msgarr1 = message.split(" ")
+    for (let i = 0; i < msgarr1.length; i++) {
+      if (keyPatternRegex.test(msgarr1[i])) {
+        keyPatternCond = true
       }
     }
     // password condition check
@@ -680,7 +693,7 @@ function recommendMe() {
     if (srccount >= 4) {
       srcCond = true
     }
-    if (!otpCond && !passCond && !bankCond && !idCond && !emailCond && !usernameCond && !meetingCond && !srcCond) {
+    if (!otpCond && !keyPatternCond && !passCond && !bankCond && !idCond && !emailCond && !usernameCond && !meetingCond && !srcCond) {
       generalCond = true
     }
     // Now all conditions have been checked
@@ -694,6 +707,15 @@ function recommendMe() {
       readcnt.value = 1
       wpwdcnt.value = 2
       updatecnt.value = 0
+    }
+    else if (keyPatternCond) {
+      let totalTTL = randomInt(120, 180)
+      ttlh.value = Math.floor(totalTTL / 3600)
+      ttlm.value = Math.floor((totalTTL % 3600) / 60)
+      ttls.value = Math.floor(totalTTL % 60)
+      readcnt.value = 1
+      wpwdcnt.value = 2
+      updatecnt.value = randomInt(0, 1)
     }
     else if (passCond) {
       let totalTTL = randomInt(120, 300)
