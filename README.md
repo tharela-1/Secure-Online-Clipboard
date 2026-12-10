@@ -8,7 +8,7 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Nov 30, 2026 (for version 1.6.2)  
+Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.6.3)  
 
 # Features:
 1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID and owner ID. The revoke ID and owner ID need not be unique.
@@ -77,6 +77,9 @@ Project Timeline: May 14, 2026 - Nov 30, 2026 (for version 1.6.2)
 *Ver 1.6.1:* This is the nineteenth version of this project. In this version minor bug fixes have been done. If a clipboard can't be given a unique ID at the time of creation, then it retries for the configured number of times then if its still not able to give then it gives a HTTP 503 status code (Service Unavailable) error to the user. But before this version it was keep on trying indefinitely. Now this bug has been fixed.
 
 *Ver 1.6.2:* This is the twentieth version of this project. In this version the concurrency handling has been done for wrong password count in update operations. This version makes the completion of concurrency handling across all the end points in this project.
+
+*Ver 1.6.3:* This is the twenty-first version of this project. In this version, the 5-key AES encryption architecture has been generalised to n-key AES encryption architecture. Previously till Ver 1.6.2 we had a 5-key setup and we chose a random key from the 5-key pool. But now its n-key i.e., we can even give 10-key or 15-key as well and the configuration can be set in the environment variables.
+
 # Limitations:
 1. Caching has not been implemented so all the requests will go to the database directly.
 2. To give the recommendations for the TTL, maximum read count, maximum wrong password attempt count and maximum update count Heuristic Rule-based recommendation system is used. So the generated information may sometimes be inaccurate.
