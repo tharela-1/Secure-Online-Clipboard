@@ -474,7 +474,7 @@ function rateLimiter9(req) {
 
 /* Logic to generate the 12 - digit random number:
 
-Formula: Math.floor(Math.random() + (10^12 - 10^11)) + (10^11) 
+Formula: Math.floor(crypto.randomInt(10^11, 10^12))
 Logic: If the value generated is not in the db its fine otherwise regenerate it 
 */
 async function randomFn() {
@@ -488,7 +488,7 @@ async function randomFn() {
   let cond = true
   let val;
   while (cond) {
-    val = Math.floor(Math.random() * 900000000000) + 100000000000
+    val = Math.floor(crypto.randomInt(100000000000,1000000000000))
     if (rl.includes(val)) { // Check whether value exists there
       cond = true
     }
@@ -505,7 +505,7 @@ async function randomFn() {
 
 // Get 12 digit random integer
 function random12DigitInt() {
-  let val = Math.floor(Math.random() * 900000000000) + 100000000000
+  let val = Math.floor(crypto.randomInt(100000000000,1000000000000))
   return val
 }
 // Password hashing
@@ -524,15 +524,13 @@ async function pwdHashing(password) {
     Step - 6: Get the authTag and then return the message and the authTag
 */
 function randomIndex() {
-  return Math.floor(Math.random() * 5 + 0)
+  return Math.floor(crypto.randomInt(1,parseInt(process.env.NO_OF_AES_KEYS, 10)+1))
 }
 function generateIV() {
   return crypto.randomBytes(12);
 }
 function msgEncryption(message, randomIndex, ivBuffer) {
-  let keys = [process.env.AES_KEY_1, process.env.AES_KEY_2, process.env.AES_KEY_3,
-  process.env.AES_KEY_4, process.env.AES_KEY_5]
-  let myKey = Buffer.from(keys[randomIndex], 'hex')
+  let myKey = Buffer.from(process.env[`AES_KEY_${randomIndex}`], 'hex')
   const cipher = crypto.createCipheriv('aes-256-gcm', myKey, ivBuffer)
   let encryptedMsg = cipher.update(message, 'utf8', 'hex')
   encryptedMsg += cipher.final('hex')
@@ -741,6 +739,7 @@ async function connectDB() {
                     }
                     else {
                       res.writeHead(500, { "Content-Type": "text/plain" })
+                      console.log(err)
                       res.end()
                       return
                     }
@@ -750,6 +749,7 @@ async function connectDB() {
             }
             catch (err) {
               res.writeHead(500, { "Content-Type": "text/plain" })
+              console.log(err)
               res.end()
               return
             }
@@ -757,6 +757,7 @@ async function connectDB() {
         }
         catch (err) {
           res.writeHead(500, { "Content-Type": "text/plain" })
+          console.log(err)
           res.end()
           return
         }
@@ -817,10 +818,7 @@ async function connectDB() {
                         else if (clipDoc.readCount === clipDoc.maxReadCount) {
                           await ab.updateOne({ param: "clipboardsReadCount" },
                             { $inc: { count: 1 } }, { upsert: true })
-                          const keyList = [process.env.AES_KEY_1, process.env.AES_KEY_2,
-                          process.env.AES_KEY_3, process.env.AES_KEY_4,
-                          process.env.AES_KEY_5]
-                          let keyChosen = Buffer.from(keyList[clipDoc.keyIndex], 'hex')
+                          let keyChosen = Buffer.from(process.env[`AES_KEY_${clipDoc.keyIndex}`], 'hex')
                           let authTagGot = Buffer.from(clipDoc.authTag, 'hex')
                           let ivNeeded = Buffer.from(clipDoc.iv, 'hex')
                           let encryptedMessage = clipDoc.message
@@ -842,10 +840,7 @@ async function connectDB() {
                           // Analytics of number of read count is collected
                           await ab.updateOne({ param: "clipboardsReadCount" },
                             { $inc: { count: 1 } }, { upsert: true })
-                          const keyList = [process.env.AES_KEY_1, process.env.AES_KEY_2,
-                          process.env.AES_KEY_3, process.env.AES_KEY_4,
-                          process.env.AES_KEY_5]
-                          let keyChosen = Buffer.from(keyList[clipDoc.keyIndex], 'hex')
+                          let keyChosen = Buffer.from(process.env[`AES_KEY_${clipDoc.keyIndex}`], 'hex')
                           let authTagGot = Buffer.from(clipDoc.authTag, 'hex')
                           let ivNeeded = Buffer.from(clipDoc.iv, 'hex')
                           let encryptedMessage = clipDoc.message
@@ -865,10 +860,7 @@ async function connectDB() {
                         // Analytics of number of read count is collected
                         await ab.updateOne({ param: "clipboardsReadCount" },
                           { $inc: { count: 1 } }, { upsert: true })
-                        const keyList = [process.env.AES_KEY_1, process.env.AES_KEY_2,
-                        process.env.AES_KEY_3, process.env.AES_KEY_4,
-                        process.env.AES_KEY_5]
-                        let keyChosen = Buffer.from(keyList[clipDoc.keyIndex], 'hex')
+                        let keyChosen = Buffer.from(process.env[`AES_KEY_${clipDoc.keyIndex}`], 'hex')
                         let authTagGot = Buffer.from(clipDoc.authTag, 'hex')
                         let ivNeeded = Buffer.from(clipDoc.iv, 'hex')
                         let encryptedMessage = clipDoc.message
@@ -1188,10 +1180,7 @@ async function connectDB() {
                     let matchCheck = await bcrypt.compare(clipPass, rec.password)
                     if (matchCheck) {
                       // Password is correct so we can proceed with the decryption of message
-                      const keyList = [process.env.AES_KEY_1, process.env.AES_KEY_2,
-                      process.env.AES_KEY_3, process.env.AES_KEY_4,
-                      process.env.AES_KEY_5]
-                      let keyChosen = Buffer.from(keyList[rec.keyIndex], 'hex')
+                      let keyChosen = Buffer.from(process.env[`AES_KEY_${rec.keyIndex}`], 'hex')
                       let authTagGot = Buffer.from(rec.authTag, 'hex')
                       let ivNeeded = Buffer.from(rec.iv, 'hex')
                       let encryptedMessage = rec.message
