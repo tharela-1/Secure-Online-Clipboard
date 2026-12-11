@@ -1,3 +1,5 @@
+// Scrolling Tabs property adjust
+document.querySelector('.tabs').scrollLeft = 0
 // Event Listener function code to display live character count in a textarea
 const sendContent = document.getElementById('sendContent');
 const charCount = document.getElementById('charCount');
@@ -104,6 +106,22 @@ async function copyFn5() {
     alert("Failed to copy:" + err)
   }
 }
+async function copyFn6() {
+  let op = document.getElementById("adminCode")
+  let val = op.value
+  try {
+    await navigator.clipboard.writeText(val)
+    let button = document.getElementById('copy6')
+    button.textContent = "Copied!"
+
+    setTimeout(() => {
+      button.textContent = "Copy Admin ID"
+    }, 2500)
+  }
+  catch (err) {
+    alert("Failed to copy:" + err)
+  }
+}
 // Send Feedback to the developer -- Feedback Page Interface with Node.js
 async function sendFeedback(event) {
   // If internet failed need try catch block
@@ -189,7 +207,9 @@ only white spaces.")
       const sCode = document.getElementById("sendCode")
       const rCode = document.getElementById("revokeCode")
       const oCode = document.getElementById("ownerCode")
-      const  uCode = document.getElementById("updateCode")
+      const uCode = document.getElementById("updateCode")
+      const aCode = document.getElementById("adminCode")
+      
       let value = await response.text()
       if (response.ok) {
         let valArray = value.split(" ")
@@ -197,6 +217,7 @@ only white spaces.")
         rCode.value = valArray[1]
         oCode.value = valArray[2]
         uCode.value = valArray[3]
+        aCode.value = valArray[4]
         alert("Data sent successfully!!!\nThank you for using this website!")
       }
       else if (response.status === 413) {
@@ -405,7 +426,58 @@ function showPassword4() {
   }, 5500)
 }
 
-// Function for Tab Concept -- Show sender, receiver or revoke tab at one time
+function showPassword5() {
+  let button = document.getElementById("showPwd5")
+  let sendPwd = document.getElementById("clipPass4")
+
+  if (button.textContent === "See Now") {
+    return
+  }
+  sendPwd.type = "text"
+  button.textContent = "See Now"
+  sendPwd.disabled = true;
+  setTimeout(() => {
+    sendPwd.type = "password"
+    button.textContent = "Show Password"
+    sendPwd.disabled = false;
+  }, 5500)
+}
+
+function showPassword6() {
+  let button = document.getElementById("showPwd6")
+  let sendPwd = document.getElementById("clipPass5")
+
+  if (button.textContent === "See Now") {
+    return
+  }
+  sendPwd.type = "text"
+  button.textContent = "See Now"
+  sendPwd.disabled = true;
+  setTimeout(() => {
+    sendPwd.type = "password"
+    button.textContent = "Show Password"
+    sendPwd.disabled = false;
+  }, 5500)
+}
+
+function showPassword7() {
+  let button = document.getElementById("showPwd7")
+  let sendPwd = document.getElementById("clipPass6")
+
+  if (button.textContent === "See Now") {
+    return
+  }
+  sendPwd.type = "text"
+  button.textContent = "See Now"
+  sendPwd.disabled = true;
+  setTimeout(() => {
+    sendPwd.type = "password"
+    button.textContent = "Show Password"
+    sendPwd.disabled = false;
+  }, 5500)
+}
+
+// Function for Tab Concept -- Show sender, receiver, revoke, owner or admin tab at one time
 function showSenderSection() {
   let ssec = document.getElementById("senderSectionComponent")
   let rsec = document.getElementById("receiverSectionComponent")
@@ -413,12 +485,20 @@ function showSenderSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "block"
   rsec.style.display = "none"
   revsec.style.display = "none"
   osec.style.display = "none"
   lsec.style.display = "none"
   ressec.style.display = "none"
+  asec.style.display = "none"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
 }
 function showReceiverSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -427,12 +507,20 @@ function showReceiverSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "block"
   revsec.style.display = "none"
   osec.style.display = "none"
   lsec.style.display = "none"
   ressec.style.display = "none"
+  asec.style.display = "none"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
 }
 function showRevokeSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -441,12 +529,20 @@ function showRevokeSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "block"
   osec.style.display = "none"
   lsec.style.display = "none"
   ressec.style.display = "none"
+  asec.style.display = "none"    
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
 }
 function showOwnerSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -455,12 +551,20 @@ function showOwnerSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
   osec.style.display = "block"
   lsec.style.display = "block"
   ressec.style.display = "none"
+  asec.style.display = "none"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
 }
 function showLoginSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -469,12 +573,20 @@ function showLoginSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
   osec.style.display = "block"
   lsec.style.display = "block"
   ressec.style.display = "none"
+  asec.style.display = "none"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
 }
 function showResultSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -483,12 +595,108 @@ function showResultSection() {
   let osec = document.getElementById("ownerSectionComponent")
   let lsec = document.getElementById("loginSectionComponent")
   let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
   osec.style.display = "block"
   lsec.style.display = "none"
   ressec.style.display = "block"
+  asec.style.display = "none"
+    asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
+}
+function showAdminSection() {
+  let ssec = document.getElementById("senderSectionComponent")
+  let rsec = document.getElementById("receiverSectionComponent")
+  let revsec = document.getElementById("revokeSectionComponent")
+  let osec = document.getElementById("ownerSectionComponent")
+  let lsec = document.getElementById("loginSectionComponent")
+  let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  ssec.style.display = "none"
+  rsec.style.display = "none"
+  revsec.style.display = "none"
+  osec.style.display = "none"
+  lsec.style.display = "none"
+  ressec.style.display = "none"
+  asec.style.display = "block"
+  asec1.style.display = "block"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
+}
+function showSection1() {
+  let ssec = document.getElementById("senderSectionComponent")
+  let rsec = document.getElementById("receiverSectionComponent")
+  let revsec = document.getElementById("revokeSectionComponent")
+  let osec = document.getElementById("ownerSectionComponent")
+  let lsec = document.getElementById("loginSectionComponent")
+  let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  ssec.style.display = "none"
+  rsec.style.display = "none"
+  revsec.style.display = "none"
+  osec.style.display = "none"
+  lsec.style.display = "none"
+  ressec.style.display = "none"
+  asec.style.display = "block"
+  asec1.style.display = "block"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
+}
+function showSection2() {
+  let ssec = document.getElementById("senderSectionComponent")
+  let rsec = document.getElementById("receiverSectionComponent")
+  let revsec = document.getElementById("revokeSectionComponent")
+  let osec = document.getElementById("ownerSectionComponent")
+  let lsec = document.getElementById("loginSectionComponent")
+  let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  ssec.style.display = "none"
+  rsec.style.display = "none"
+  revsec.style.display = "none"
+  osec.style.display = "none"
+  lsec.style.display = "none"
+  ressec.style.display = "none"
+  asec.style.display = "block"
+  asec1.style.display = "none"
+  asec2.style.display = "block"
+  asec3.style.display = "none"
+}
+function showSection3() {
+  let ssec = document.getElementById("senderSectionComponent")
+  let rsec = document.getElementById("receiverSectionComponent")
+  let revsec = document.getElementById("revokeSectionComponent")
+  let osec = document.getElementById("ownerSectionComponent")
+  let lsec = document.getElementById("loginSectionComponent")
+  let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  ssec.style.display = "none"
+  rsec.style.display = "none"
+  revsec.style.display = "none"
+  osec.style.display = "none"
+  lsec.style.display = "none"
+  ressec.style.display = "none"
+  asec.style.display = "block"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "block"
 }
 // Update clipboard function
 async function updateClipboard() {
@@ -1057,5 +1265,123 @@ If issue persists, then send feedback to the developer.")
     showClipRID.value = ""
     showClipOID.value = ""
     showLoginSection()
+  }
+}
+// Admin Section Endpoint controls
+async function adminChangeRevokeOfClipboard(event){
+  try{
+    event.preventDefault()
+    const clipID = document.getElementById("clipID4").value
+    const password = document.getElementById("clipPass4").value
+    const adminID = document.getElementById("adminID").value
+    const newRevokeID = document.getElementById("updatedRevoke").value
+
+    const response = await fetch("/adminChangeRevoke", {
+      method: "PATCH",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `clipID=${clipID}&clipPass=${encodeURIComponent(password)}&adminID=${adminID}&newRevokeID=${newRevokeID}`
+    })
+
+    if (response.ok) {
+      alert("Revoke ID updated Successfully!!")
+    }
+    else if(response.status === 400){
+      alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
+    }
+    else if(response.status === 404 || response.status === 410){
+      alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
+might have been deleted or is unavailable")
+    }
+    else if(response.status === 429){
+      alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
+    }
+    else if(response.status === 500){
+      alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
+Some issue might have happened")
+    }
+    else{
+      alert("Some error occurred! Please Check your internet connection!")
+    }
+  }
+  catch(err){
+    alert("Network error! Please Check your internet connection!")
+  }
+}
+async function adminChangeOwnerOfClipboard(event){
+  try{
+    event.preventDefault()
+    const clipID = document.getElementById("clipID5").value
+    const password = document.getElementById("clipPass5").value
+    const adminID = document.getElementById("adminID2").value
+    const newOwnerID = document.getElementById("updatedOwner").value
+
+    const response = await fetch("/adminChangeOwner", {
+      method: "PATCH",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `clipID=${clipID}&clipPass=${encodeURIComponent(password)}&adminID=${adminID}&newOwnerID=${newOwnerID}`
+    })
+
+    if (response.ok) {
+      alert("Owner ID updated Successfully!!")
+    }
+    else if(response.status === 400){
+      alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
+    }
+    else if(response.status === 404 || response.status === 410){
+      alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
+might have been deleted or is unavailable")
+    }
+    else if(response.status === 429){
+      alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
+    }
+    else if(response.status === 500){
+      alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
+Some issue might have happened")
+    }
+    else{
+      alert("Some error occurred! Please Check your internet connection!")
+    }
+  }
+  catch(err){
+    alert("Network error! Please Check your internet connection!")
+  }
+}
+async function adminChangeUpdateOfClipboard(event){
+  try{
+    event.preventDefault()
+    const clipID = document.getElementById("clipID6").value
+    const password = document.getElementById("clipPass6").value
+    const adminID = document.getElementById("adminID3").value
+    const newUpdateID = document.getElementById("updatedUpdate").value
+
+    const response = await fetch("/adminChangeUpdate", {
+      method: "PATCH",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `clipID=${clipID}&clipPass=${encodeURIComponent(password)}&adminID=${adminID}&newUpdateID=${newUpdateID}`
+    })
+
+    if (response.ok) {
+      alert("Update ID updated Successfully!!")
+    }
+    else if(response.status === 400){
+      alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
+    }
+    else if(response.status === 404 || response.status === 410){
+      alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
+might have been deleted or is unavailable")
+    }
+    else if(response.status === 429){
+      alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
+    }
+    else if(response.status === 500){
+      alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
+Some issue might have happened")
+    }
+    else{
+      alert("Some error occurred! Please Check your internet connection!")
+    }
+  }
+  catch(err){
+    alert("Network error! Please Check your internet connection!")
   }
 }

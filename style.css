@@ -130,6 +130,10 @@ body {
         background-color: yellow;
     }
 
+    #copy6:hover {
+        background-color: yellow;
+    }
+
     #feedback1:hover {
         background-color: lightblue;
     }
@@ -155,8 +159,27 @@ body {
         color: orangered;
     }
 
+    #adminCode {
+        color: brown;
+    }
+
     #owner-button:hover {
         background-color: blue;
+        color: white;
+    }
+
+    #admin-change-revoke-button:hover {
+        background-color: red;
+        color: white;
+    }
+
+    #admin-change-owner-button:hover {
+        background-color: blue;
+        color: white;
+    }
+
+    #admin-change-update-button:hover {
+        background-color: orangered;
         color: white;
     }
 
@@ -386,6 +409,93 @@ body {
         color: white;
     }
 
+    #code6 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #code6:hover {
+        background-color: purple;
+        color: white;
+    }
+
+    #welcome6 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #welcome6:hover {
+        background-color: lightblue;
+    }
+
+    #feedback6 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #feedback6:hover {
+        background-color: green;
+        color: white;
+    }
+
+    #code7 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #code7:hover {
+        background-color: purple;
+        color: white;
+    }
+
+    #welcome7 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #welcome7:hover {
+        background-color: lightblue;
+    }
+
+    #feedback7 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #feedback7:hover {
+        background-color: green;
+        color: white;
+    }
+
+    #code8 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #code8:hover {
+        background-color: purple;
+        color: white;
+    }
+
+    #welcome8 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #welcome8:hover {
+        background-color: lightblue;
+    }
+
+    #feedback8 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #feedback8:hover {
+        background-color: green;
+        color: white;
+    }
+
     #revoke-button:hover {
         background-color: red;
         color: white;
@@ -464,6 +574,21 @@ body {
         color: white;
     }
 
+    #showPwd5:hover {
+        background-color: orangered;
+        color: white;
+    }
+
+    #showPwd6:hover {
+        background-color: orangered;
+        color: white;
+    }
+
+    #showPwd7:hover {
+        background-color: orangered;
+        color: white;
+    }
+
     #senderSectionComponent {
         display: block;
     }
@@ -485,6 +610,22 @@ body {
     }
 
     #resultSectionComponent {
+        display: none;
+    }
+
+    #adminSectionComponent {
+        display: none;
+    }
+
+    #adminChangeRevokeSectionComponent{
+        display: none;
+    }
+
+    #adminChangeOwnerSectionComponent{
+        display: none;
+    }
+
+    #adminChangeUpdateSectionComponent{
         display: none;
     }
 
@@ -535,6 +676,34 @@ body {
         font-family: monospace;
     }
 
+    #adminTab {
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #adminChangeRevokeTab {
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #adminChangeOwnerTab {
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #adminChangeUpdateTab {
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+
     #showPwd1 {
         width: 130px;
     }
@@ -548,6 +717,16 @@ body {
     }
 
     #showPwd4 {
+        width: 130px;
+    }
+
+    #showPwd5 {
+        width: 130px;
+    }
+    #showPwd6 {
+        width: 130px;
+    }
+    #showPwd7 {
         width: 130px;
     }
 
@@ -585,6 +764,14 @@ body {
         color: orangered;
     }
     
+    /* Set scrolling scrollbar if tabs needed more width than screen width*/
+    .tabs{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .tabs button{
+        flex-shrink: 0;
+    }
     /*Disables the password view eye symbol from Microsoft Edge and Internet Explorer*/
     input::-ms-reveal {
         display: none;
