@@ -126,6 +126,10 @@ body {
         background-color: yellow;
     }
 
+    #copy5:hover {
+        background-color: yellow;
+    }
+
     #feedback1:hover {
         background-color: lightblue;
     }
@@ -145,6 +149,10 @@ body {
 
     #ownerCode {
         color: blue;
+    }
+
+    #updateCode {
+        color: orangered;
     }
 
     #owner-button:hover {
@@ -573,6 +581,10 @@ body {
         color: blue;
     }
 
+    #showClipUID{
+        color: orangered;
+    }
+    
     /*Disables the password view eye symbol from Microsoft Edge and Internet Explorer*/
     input::-ms-reveal {
         display: none;

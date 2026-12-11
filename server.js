@@ -524,7 +524,7 @@ async function pwdHashing(password) {
     Step - 6: Get the authTag and then return the message and the authTag
 */
 function randomIndex() {
-  return Math.floor(crypto.randomInt(1,parseInt(process.env.NO_OF_AES_KEYS, 10)+1))
+  return Math.floor(crypto.randomInt(1,parseInt(process.env.NO_OF_AES_KEYS, 10)+1)) // Convert string to integer: parseInt(string, base)
 }
 function generateIV() {
   return crypto.randomBytes(12);
@@ -703,6 +703,7 @@ async function connectDB() {
                     let authTag = encryptedObj.authTag
                     let revokeID = Number(random12DigitInt())
                     let ownerID = Number(random12DigitInt())
+                    let updateID = Number(random12DigitInt())
                     await cb.insertOne({
                       clipBoardID: Number(clipID),
                       message: encryptedMsg,
@@ -719,13 +720,14 @@ async function connectDB() {
                       keyIndex: Number(rIndex),
                       iv: ivstr,
                       revokeID: revokeID,
-                      ownerID: ownerID
+                      ownerID: ownerID,
+                      updateID: updateID
                     })
                     // Analytics of number of clipboards generated is collected
                     await ab.updateOne({ param: "clipboardsGeneratedCount" }, { $inc: { count: 1 } }, { upsert: true })
                     cond = false
                     res.writeHead(200, { "Content-Type": "text/plain" })
-                    res.end(String(clipID) + " " + String(revokeID) + " " + String(ownerID))
+                    res.end(String(clipID) + " " + String(revokeID) + " " + String(ownerID) + " " + String(updateID))
                     return
                   }
                   catch (err) {
@@ -739,7 +741,6 @@ async function connectDB() {
                     }
                     else {
                       res.writeHead(500, { "Content-Type": "text/plain" })
-                      console.log(err)
                       res.end()
                       return
                     }
@@ -749,7 +750,6 @@ async function connectDB() {
             }
             catch (err) {
               res.writeHead(500, { "Content-Type": "text/plain" })
-              console.log(err)
               res.end()
               return
             }
@@ -757,7 +757,6 @@ async function connectDB() {
         }
         catch (err) {
           res.writeHead(500, { "Content-Type": "text/plain" })
-          console.log(err)
           res.end()
           return
         }
@@ -944,8 +943,9 @@ async function connectDB() {
               let clipID = Number(data.clipID)
               let clipPass = String(data.clipPass)
               let updateText = String(data.updateText)
+              let updateID = Number(data.updateID)
               if (updateText.trim().length === 0 || updateText.length <= 0 ||
-                data.clipID.length != 12 || clipPass.length <= 0) {
+                data.clipID.length != 12 || clipPass.length <= 0 || data.updateID.length != 12) {
                 res.writeHead(400, { 'content-type': 'text/plain' })
                 res.end()
                 return
@@ -966,6 +966,12 @@ async function connectDB() {
                 if (rec) {
                   if (Date.now() > rec.expiresAt) {
                     res.writeHead(410, { "Content-Type": "text/plain" })
+                    res.end()
+                    return
+                  }
+                  else if(rec.updateID !== updateID){
+                    // If update id is not matching
+                    res.writeHead(404, { "Content-Type": "text/plain" })
                     res.end()
                     return
                   }
@@ -1205,7 +1211,8 @@ async function connectDB() {
                         updateCount: rec.updateCount,
                         maxUpdateLimit: rec.maxUpdateLimit,
                         revokeID: rec.revokeID,
-                        ownerID: rec.ownerID
+                        ownerID: rec.ownerID,
+                        updateID: rec.updateID
                       }
                       res.writeHead(200, { 'content-type': 'application/json' })
                       res.end(JSON.stringify(neededJSON))

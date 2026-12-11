@@ -170,38 +170,52 @@
                 <br><br>
                 <button class="actionObj" id="send1">Send Text</button>
                 <input type="reset" class="actionObj" id="reset1">
-                <br><br>
-                <hr class="line">
-                <span class="heading">Output:</span>
-                <br><br>
-                <label for="sendCode" class="listObj">Your send code (clipboard ID) is:</label>
-                <br>
-                <input type="number" class="listObj" placeholder="Get the Clipboard ID here" readonly id="sendCode"
-                    name="sendCode">
-                <br>
-                <button type="button" onclick="copyFn2()" class="actionObj" id="copy2">Copy Clipboard ID</button>
-                <br><br>
-                <label for="revokeCode" class="listObj">Your revoke ID is:
-                    <br>
-                    <b>NOTE: This ID is important if you want to do the Instant Deletion of your clipboard.
-                        You can do that in the Revoke Tab.</b>
-                </label>
-                <br>
-                <input type="number" class="listObj" placeholder="Get the Revoke ID here" readonly id="revokeCode"
-                    name="revokeCode">
-                <br>
-                <button type="button" onclick="copyFn3()" class="actionObj" id="copy3">Copy Revoke ID</button>
-                <br><br>
-                <label for="ownerCode" class="listObj">Your owner ID is:
-                    <br>
-                    <b>NOTE: This ID is important if you want to see the message and meta data of your clipboard.
-                        You can do that in the Owner tab.</b>
-                </label>
-                <br>
-                <input type="number" class="listObj" placeholder="Get the Owner ID here" readonly id="ownerCode"
-                    name="ownerCode">
+
             </form>
+            <br><br>
+            <hr class="line">
+            <span class="heading">Output:</span>
+            <br><br>
+            <label for="sendCode" class="listObj">Your send code (clipboard ID) is:</label>
+            <br>
+            <input type="number" class="listObj" placeholder="Get the Clipboard ID here" readonly id="sendCode"
+                name="sendCode">
+            <br>
+            <button type="button" onclick="copyFn2()" class="actionObj" id="copy2">Copy Clipboard ID</button>
+            <br><br>
+            <label for="revokeCode" class="listObj">Your revoke ID is:
+                <br>
+                <b>NOTE: This ID is important if you want to do the Instant Deletion of your clipboard.
+                    You can do that in the Revoke Tab.</b>
+            </label>
+            <br>
+            <input type="number" class="listObj" placeholder="Get the Revoke ID here" readonly id="revokeCode"
+                name="revokeCode">
+            <br>
+            <button type="button" onclick="copyFn3()" class="actionObj" id="copy3">Copy Revoke ID</button>
+            <br><br>
+            <label for="ownerCode" class="listObj">Your owner ID is:
+                <br>
+                <b>NOTE: This ID is important if you want to see the message and meta data of your clipboard.
+                    You can do that in the Owner tab.</b>
+            </label>
+            <br>
+            <input type="number" class="listObj" placeholder="Get the Owner ID here" readonly id="ownerCode"
+                name="ownerCode">
+            <br>
             <button onclick="copyFn4()" class="actionObj" id="copy4">Copy Owner ID</button>
+            <br><br>
+            <label for="updateCode" class="listObj">Your update ID is:
+                <br>
+                <b>NOTE: This ID is important if you want to update the clipboard's contents.
+                    You can do that in the Receiver tab.
+                </b>
+            </label>
+            <br>
+            <input type="number" class="listObj" placeholder="Get the Update ID here" readonly id="updateCode"
+                name="updateCode">
+            <br>
+            <button onclick="copyFn5()" class="actionObj" id="copy5">Copy Update ID</button>
             <br><br>
             <hr class="line">
             <div class="divSecHead">
@@ -281,6 +295,14 @@
                     placeholder="Your retrieved text will be shown here" class="longListObj" id="output"></textarea>
             </form>
             <br><br>
+            <label for="upCode" class="listObj">Enter the update ID(12 - digit)
+                <span style="color: red">**</span></label>
+            <br>
+
+            <input name="upCode" type="number" required placeholder="Enter update ID here" class="listObj"
+                id="updateID"></input>
+            <br><br>
+
             <label for="updateText" class="listObj">Enter the updated text (max 2500 characters)
                 <span style="color: red">**</span>
                 <br>
@@ -573,6 +595,13 @@
                 <input name="showClipOID" type="number" readonly placeholder="Get Owner ID of the clipboard here"
                     class="listObj" id="showClipOID"></input>
                 <br><br>
+
+                <label for="showClipUID" class="listObj">The Update ID is:</label>
+                <br>
+                <input name="showClipUID" type="number" readonly placeholder="Get Update ID of the clipboard here"
+                    class="listObj" id="showClipUID"></input>
+                <br><br>
+
                 <hr class="line">
                 <div class="divSecHead">
                     <span class="secHead">Links</span>

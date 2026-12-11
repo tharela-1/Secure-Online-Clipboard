@@ -24,6 +24,7 @@ updateContent.addEventListener('input', () => {
 // Function for 'Copy Retrieved Text' and 'Copy clipboard id' and 'Copy revoke id' buttons to copy text 
 // in the output text area to clipboard
 async function copyFn() {
+
   let op = document.getElementById("output")
   let val = op.value
   try {
@@ -81,6 +82,22 @@ async function copyFn4() {
 
     setTimeout(() => {
       button.textContent = "Copy Owner ID"
+    }, 2500)
+  }
+  catch (err) {
+    alert("Failed to copy:" + err)
+  }
+}
+async function copyFn5() {
+  let op = document.getElementById("updateCode")
+  let val = op.value
+  try {
+    await navigator.clipboard.writeText(val)
+    let button = document.getElementById('copy5')
+    button.textContent = "Copied!"
+
+    setTimeout(() => {
+      button.textContent = "Copy Update ID"
     }, 2500)
   }
   catch (err) {
@@ -171,13 +188,15 @@ only white spaces.")
       })
       const sCode = document.getElementById("sendCode")
       const rCode = document.getElementById("revokeCode")
-      const ocode = document.getElementById("ownerCode")
+      const oCode = document.getElementById("ownerCode")
+      const  uCode = document.getElementById("updateCode")
       let value = await response.text()
       if (response.ok) {
         let valArray = value.split(" ")
         sCode.value = valArray[0]
         rCode.value = valArray[1]
-        ocode.value = valArray[2]
+        oCode.value = valArray[2]
+        uCode.value = valArray[3]
         alert("Data sent successfully!!!\nThank you for using this website!")
       }
       else if (response.status === 413) {
@@ -477,10 +496,12 @@ async function updateClipboard() {
     const clipID = Number(document.getElementById("clipID").value)
     const clipPass = document.getElementById("clipPass").value
     const updateText = document.getElementById("updateContent").value
+    const updateID = document.getElementById("updateID").value
+
     const response = await fetch("/updateClipboard", {
       method: "PATCH",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `clipID=${clipID}&clipPass=${encodeURIComponent(clipPass)}&updateText=${encodeURIComponent(updateText)}`
+      body: `clipID=${clipID}&clipPass=${encodeURIComponent(clipPass)}&updateText=${encodeURIComponent(updateText)}&updateID=${updateID}`
     })
     if (response.ok) {
       alert("Update Successful!!\n\
@@ -879,6 +900,7 @@ async function ownerOfClipBoard(event) {
       let showClipMUC = document.getElementById("showClipMUC")
       let showClipRID = document.getElementById("showClipRID")
       let showClipOID = document.getElementById("showClipOID")
+      let showClipUID = document.getElementById("showClipUID")
 
       // Put the values now
       showClipID.value = jsonDoc.clipBoardID
@@ -893,6 +915,7 @@ async function ownerOfClipBoard(event) {
       showClipMUC.value = jsonDoc.maxUpdateLimit
       showClipRID.value = jsonDoc.revokeID
       showClipOID.value = jsonDoc.ownerID
+      showClipUID.value = jsonDoc.updateID
     }
     else {
       // Give error message and clear all fields
