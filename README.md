@@ -8,10 +8,10 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.6.4)  
+Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.7.0)  
 
 # Features:
-1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID and owner ID. The revoke ID and owner ID need not be unique.
+1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID, owner ID and update ID. The revoke ID, owner ID and update ID need not be unique.
 2. We can set a password for each clipboard
 3. Users can view the password while they are entering it in the password field
 4. Users can set the custom TTL based deletion of the clipboard content in the database
@@ -24,7 +24,7 @@ Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.6.4)
 11. Even though the user sets a TTL of less than 30 seconds, the minimum TTL has been set to 30 seconds to give a meaningful lifecycle for the generated clipboard.
 12. There is a feedback page to tell the feedback to the developer
 13. Help Page to understand how to use this website and see the Privacy Policy and Terms of Service of this website
-14. Users can copy the generated clipboard ID, revoke ID, owner ID and the retreived content to the clipboard in the computer
+14. Users can copy the generated clipboard ID, revoke ID, owner ID, update ID and the retreived content to the clipboard in the computer
 15. Users can download the retreived content as a text file (.txt file)
 16. Welcome Page and Page Not Found Page are also present
 17. Tab System is used in the clipboard page to have a clean UI layout - This helps avoiding long website in case of mobile view and having a clear layout and avoids lot of text in the same window in case of a desktop view
@@ -37,7 +37,7 @@ Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.6.4)
 24. The owner of the clipboard can see the message and the meta data of the website by going to the owner tab and entering the clipboard ID, password and owner ID. If all these are found to be correct then the owner can see the message and meta data of the clipboard but not password and encryption related details. Here also the race condition has been handled for wrong password attempts using MongoDB atomic operations findOneAndUpdate(). Necessary backend TTL validation has been done in the Owner section to the make the expired clipboard inaccessible even if it takes some time for the expired document to get deleted from the database.
 25. IP Level Rate Limiting has been implemented. Dual Layer Rate Limiting of 3 req / 5 sec + 4 req / 8 sec for Create clipboard, Update Clipboard and Send Feedback and Single Layer Rate Limiting of 3 req / 3 sec has been implemented for the Read Clipboard, Instant Delete(Revoke) Clipboard and Owner Section operations.
 26. If a clipboard can't be given a unique ID at the time of creation, then it retries for the configured number of times then if its still not able to give then it gives a HTTP 503 status code (Service Unavailable) error to the user.
-27. The AES encryption key pool number of keys can be configured in the environment variables.
+27. The AES encryption key pool's number of keys can be configured in the environment variables.
  
 # Versions:
 *Ver 1.0.0*: It is the basic version of the project. Only some of the features listed above are implemented. But user has to calculate the TTL in seconds and enter it. Users can enter upto 1000 characters per clipboard.  
@@ -83,6 +83,8 @@ Project Timeline: May 14, 2026 - Dec 11, 2026 (for version 1.6.4)
 *Ver 1.6.3:* This is the twenty-first version of this project. In this version, the 5-key AES encryption architecture has been generalised to n-key AES encryption architecture. Previously till Ver 1.6.2 we had a 5-key setup and we chose a random key from the 5-key pool. But now its n-key i.e., we can even give 10-key or 15-key as well and the configuration can be set in the environment variables.
 
 *Ver 1.6.4:* This is the twenty-second version of this project. In this version, the one more rule has been added in the recommendation system i.e., some length patterns of hex chars of length 16, 24, 32, 48, 64, 128 are added and considered as key based patterns i.e., the key may be stored as hex chars and is given the second priority i.e., below OTP and above passwords. The following configuration has been given: TTL between 2 min and 3 min, only 1 read count, max of 2 wrong password attempts and max 1 update is allowed. Users can edit as per their needs. Still the recommendation system is rule-based heuristic only so sometimes recommendations may be inaccurate and users can alter them before creating the clipboard. Till Ver 1.6.3 the recommendation system was 9-layered but now it has become 10-layered because of this extra rule addition.
+
+*Ver 1.7.0:* This is the twenty-third version of this project. In this version, the concept of update ID has been introduced. Till Ver 1.6.4 users can update the clipboard's content with the help of clipboard ID and password itself but now onwards they need clipboard ID + password + update ID to update the clipboard's contents. Till Ver 1.6.4 there was only 3 IDs per clipboard: clipboard ID, revoke ID and owner ID but from now on every clipboard has 4 IDs: clipboard ID, revoke ID, owner ID and update ID.
 
 # Limitations:
 1. Caching has not been implemented so all the requests will go to the database directly.
