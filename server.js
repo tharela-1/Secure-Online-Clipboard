@@ -26,7 +26,9 @@ const rlmap12 = new Map() // Update Owner id
 const rlmap13 = new Map() // Update Owner id
 const rlmap14 = new Map() // Update Update id
 const rlmap15 = new Map() // Update Update id
-
+// Recovery Tab Rate Limiting
+const rlmap16 = new Map() // Recover clipboard
+const rlmap17 = new Map() // Recover clipboard
 
 const temporarySaltVal = crypto.randomBytes(16)
 
@@ -234,6 +236,32 @@ setInterval(() => {
     }
   }
 }, Number(process.env.INTERVAL_WRITE_2))
+
+// Clearing the recovery section timers
+setInterval(() => {
+  const dateNow = Date.now();
+  for (const [k, v] of rlmap16.entries()) {
+    // We can't we do like Map[0] or Map[key] because Map() doesn't support it
+    // This is the for each loop type
+    if (dateNow >= v.createdAt + Number(process.env.INTERVAL_WRITE_1)) {
+      // Use the delete() function to delete that value
+      rlmap16.delete(k)
+    }
+  }
+}, Number(process.env.INTERVAL_WRITE_1))
+
+setInterval(() => {
+  const dateNow = Date.now();
+  for (const [k, v] of rlmap17.entries()) {
+    // We can't we do like Map[0] or Map[key] because Map() doesn't support it
+    // This is the for each loop type
+    if (dateNow >= v.createdAt + Number(process.env.INTERVAL_WRITE_2)) {
+      // Use the delete() function to delete that value
+      rlmap17.delete(k)
+    }
+  }
+}, Number(process.env.INTERVAL_WRITE_2))
+
 
 // Rate limiting for the Create end point
 function rateLimiter1(req) {
@@ -762,6 +790,76 @@ function rateLimiter15(req) {
   }
 }
 
+// ---------------- Rate Limiting for the Recovery tab end point ---------------------------------- //
+// Rate limiting for the Create end point
+function rateLimiter16(req) {
+  try {
+    const dateNow = Date.now()
+    // Task 1: Fetch the IP Address
+    // Fetching in the deployment platform
+    const ipAddress = hashIPAddresses(req.headers[process.env.TAG] || req.socket.remoteAddress)
+
+    // Let's store the count as a parameter count and time of creation as a parameter createdAt
+
+    // Task 2: Check for the record if found, If yes then add 1 to the count if not then set the record with count 1 also if the record existed but window has passed then also then also set the count to 1
+    // Return a boolean value to decide whether can we insert or not
+
+    // Let's print the Map and see what are we getting
+
+    // Assume that false --> allowed and true --> blocked
+
+    const rec = rlmap16.get(ipAddress)
+    if (!rec || dateNow >= rec.createdAt + Number(process.env.INTERVAL_WRITE_1)) {
+      rlmap16.set(ipAddress, { count: 1, createdAt: dateNow })
+      return false
+    }
+    if (rec.count >= Number(process.env.MAX_REQUESTS_WRITE_1)) {
+      return true
+    }
+    rec.count += 1;
+    return false
+  }
+  catch (err) {
+    return true
+  }
+}
+
+function rateLimiter17(req) {
+  try {
+    const dateNow = Date.now()
+    // Task 1: Fetch the IP Address
+    // Fetching in the deployment platform
+    const ipAddress = hashIPAddresses(req.headers[process.env.TAG] || req.socket.remoteAddress)
+    
+
+    // Let's store the count as a parameter count and time of creation as a parameter createdAt
+
+
+
+    // Task 2: Check for the record if found, If yes then add 1 to the count if not then set the record with count 1 also if the record existed but window has passed then also then also set the count to 1
+    // Return a boolean value to decide whether can we insert or not
+
+    // Let's print the Map and see what are we getting
+
+    // Assume that false --> allowed and true --> blocked
+    
+
+    const rec = rlmap17.get(ipAddress)
+    if (!rec || dateNow >= rec.createdAt + Number(process.env.INTERVAL_WRITE_2)) {
+      rlmap17.set(ipAddress, { count: 1, createdAt: dateNow })
+      return false
+    }
+    if (rec.count >= Number(process.env.MAX_REQUESTS_WRITE_2)) {
+      return true
+    }
+    rec.count += 1;
+    return false
+  }
+  catch (err) {
+    return true
+  }
+}
+
 /* Logic to generate the 12 - digit random number:
 
 Formula: Math.floor(crypto.randomInt(10^11, 10^12))
@@ -830,7 +928,17 @@ function msgEncryption(message, randomIndex, ivBuffer) {
     authTag: authTag.toString('hex')
   }
 }
-
+function hashFunction(id){
+  try{
+    let hmacObj = crypto.createHmac('sha-256',process.env.HMAC_SHA_256_KEY)
+    hmacObj.update(String(id))
+    let hexString = hmacObj.digest('hex')
+    return hexString
+  }
+  catch(err){
+    return "unknown"
+  }
+}
 // Main component: Connect to DB and do all the operations
 async function connectDB() {
   try {
@@ -995,6 +1103,8 @@ async function connectDB() {
                     let ownerID = Number(random12DigitInt())
                     let updateID = Number(random12DigitInt())
                     let adminID = Number(random12DigitInt())
+                    let recoveryID = Number(random12DigitInt())
+                    let recoveryIDHash = hashFunction(recoveryID)
                     await cb.insertOne({
                       clipBoardID: Number(clipID),
                       message: encryptedMsg,
@@ -1013,13 +1123,14 @@ async function connectDB() {
                       revokeID: revokeID,
                       ownerID: ownerID,
                       updateID: updateID,
-                      adminID: adminID
+                      adminID: adminID,
+                      recoveryID: recoveryIDHash
                     })
                     // Analytics of number of clipboards generated is collected
                     await ab.updateOne({ param: "clipboardsGeneratedCount" }, { $inc: { count: 1 } }, { upsert: true })
                     cond = false
                     res.writeHead(200, { "Content-Type": "text/plain" })
-                    res.end(String(clipID) + " " + String(revokeID) + " " + String(ownerID) + " " + String(updateID) + " " + String(adminID))
+                    res.end(String(clipID) + " " + String(revokeID) + " " + String(ownerID) + " " + String(updateID) + " " + String(adminID) + " " + String(recoveryID))
                     return
                   }
                   catch (err) {
@@ -1951,6 +2062,80 @@ async function connectDB() {
           res.end()
           return
         }
+      }
+      else if(method === "PATCH" && url === '/recover'){
+        let body = ""
+        req.on('data', (chunk) => {
+          body += chunk
+        })
+        req.on('end', async ()=> {
+          try{
+            let data = querystring.parse(body)
+            let clipID = Number(data.clipID)
+            let clipPass = data.clipPass
+            let recoveryID = data.recoveryID
+            let recoveryIDHash = hashFunction(String(Number(recoveryID)))
+            if (!clipID || !clipPass || !recoveryID || recoveryID.length!=12 || String(clipID).length!=12){
+              res.writeHead(400, { 'content-type': 'text/plain' })
+              res.end()
+              return
+            }
+            // Rate Limiting
+            if(rateLimiter16(req) || rateLimiter17(req)){
+              res.writeHead(429, { 'content-type': 'text/plain' })
+              res.end()
+              return
+            }
+            // If passed, check the database
+            try{
+              let rec = await cb.findOne({clipBoardID: clipID})
+              if(!rec){
+                res.writeHead(404, { 'content-type': 'text/plain' })
+                res.end()
+                return
+              }
+              else if(Date.now() > rec.expiresAt){
+                res.writeHead(410, { 'content-type': 'text/plain' })
+                res.end()
+                return
+              }
+              else{
+                if(recoveryIDHash != rec.recoveryID){
+                  res.writeHead(400, { 'content-type': 'text/plain' })
+                  res.end()
+                  return
+                }
+                else{
+                  const newPassword = await bcrypt.hash(clipPass, Number(process.env.BUFFER_SALT_ROUNDS))
+                  // Update with new password
+                  let cnf = await cb.findOneAndUpdate({clipBoardID: clipID}, {$set: {password: newPassword}}, {returnDocument: "after"})
+                  if(cnf){
+                    // Update analytics counter
+                    await ab.updateOne({param: "passwordUpdates"}, {$inc: {count: 1}}, {upsert: true})
+                    res.writeHead(200, { 'content-type': 'text/plain' })
+                    res.end()
+                    return
+                  }
+                  else{
+                    res.writeHead(400, { 'content-type': 'text/plain' })
+                    res.end()
+                    return
+                  }
+                }
+              }
+            }
+            catch(err){
+              res.writeHead(500, { 'content-type': 'text/plain' })
+              res.end()
+              return
+            }
+          }
+          catch(err){
+            res.writeHead(500, { 'content-type': 'text/plain' })
+            res.end()
+            return
+          }
+        })
       }
       else {
         res.writeHead(404, { "content-type": 'text/html' })

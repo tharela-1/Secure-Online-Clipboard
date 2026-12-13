@@ -134,6 +134,10 @@ body {
         background-color: yellow;
     }
 
+    #copy7:hover {
+        background-color: yellow;
+    }
+
     #feedback1:hover {
         background-color: lightblue;
     }
@@ -163,6 +167,10 @@ body {
         color: brown;
     }
 
+    #recoveryCode {
+        color: #7e2b67;
+    }
+
     #owner-button:hover {
         background-color: blue;
         color: white;
@@ -180,6 +188,11 @@ body {
 
     #admin-change-update-button:hover {
         background-color: orangered;
+        color: white;
+    }
+
+    #recover-clipboard-button:hover {
+        background-color: maroon;
         color: white;
     }
 
@@ -496,6 +509,35 @@ body {
         color: white;
     }
 
+    #code9 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #code9:hover {
+        background-color: purple;
+        color: white;
+    }
+
+    #welcome9 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #welcome9:hover {
+        background-color: lightblue;
+    }
+
+    #feedback9 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #feedback9:hover {
+        background-color: green;
+        color: white;
+    }
+
     #revoke-button:hover {
         background-color: red;
         color: white;
@@ -589,6 +631,11 @@ body {
         color: white;
     }
 
+    #showPwd8:hover {
+        background-color: orangered;
+        color: white;
+    }
+
     #senderSectionComponent {
         display: block;
     }
@@ -626,6 +673,10 @@ body {
     }
 
     #adminChangeUpdateSectionComponent{
+        display: none;
+    }
+
+    #recoverySectionComponent{
         display: none;
     }
 
@@ -683,6 +734,13 @@ body {
         font-family: monospace;
     }
 
+    #recoveryTab {
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+
     #adminChangeRevokeTab {
         width: 100px;
         height: 50px;
@@ -723,10 +781,16 @@ body {
     #showPwd5 {
         width: 130px;
     }
+
     #showPwd6 {
         width: 130px;
     }
+
     #showPwd7 {
+        width: 130px;
+    }
+
+    #showPwd8 {
         width: 130px;
     }
 

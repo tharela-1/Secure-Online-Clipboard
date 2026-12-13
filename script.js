@@ -122,6 +122,22 @@ async function copyFn6() {
     alert("Failed to copy:" + err)
   }
 }
+async function copyFn7() {
+  let op = document.getElementById("recoveryCode")
+  let val = op.value
+  try {
+    await navigator.clipboard.writeText(val)
+    let button = document.getElementById('copy7')
+    button.textContent = "Copied!"
+
+    setTimeout(() => {
+      button.textContent = "Copy Recovery ID"
+    }, 2500)
+  }
+  catch (err) {
+    alert("Failed to copy:" + err)
+  }
+}
 // Send Feedback to the developer -- Feedback Page Interface with Node.js
 async function sendFeedback(event) {
   // If internet failed need try catch block
@@ -209,7 +225,8 @@ only white spaces.")
       const oCode = document.getElementById("ownerCode")
       const uCode = document.getElementById("updateCode")
       const aCode = document.getElementById("adminCode")
-      
+      const reCode = document.getElementById("recoveryCode")
+
       let value = await response.text()
       if (response.ok) {
         let valArray = value.split(" ")
@@ -218,6 +235,7 @@ only white spaces.")
         oCode.value = valArray[2]
         uCode.value = valArray[3]
         aCode.value = valArray[4]
+        reCode.value = valArray[5]
         alert("Data sent successfully!!!\nThank you for using this website!")
       }
       else if (response.status === 413) {
@@ -477,7 +495,24 @@ function showPassword7() {
   }, 5500)
 }
 
-// Function for Tab Concept -- Show sender, receiver, revoke, owner or admin tab at one time
+function showPassword8() {
+  let button = document.getElementById("showPwd8")
+  let sendPwd = document.getElementById("clipPass7")
+
+  if (button.textContent === "See Now") {
+    return
+  }
+  sendPwd.type = "text"
+  button.textContent = "See Now"
+  sendPwd.disabled = true;
+  setTimeout(() => {
+    sendPwd.type = "password"
+    button.textContent = "Show Password"
+    sendPwd.disabled = false;
+  }, 5500)
+}
+
+// Function for Tab Concept -- Show sender, receiver, revoke, owner, admin or recovery tab at one time
 function showSenderSection() {
   let ssec = document.getElementById("senderSectionComponent")
   let rsec = document.getElementById("receiverSectionComponent")
@@ -489,6 +524,7 @@ function showSenderSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "block"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -499,6 +535,7 @@ function showSenderSection() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showReceiverSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -511,6 +548,7 @@ function showReceiverSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "block"
   revsec.style.display = "none"
@@ -521,6 +559,7 @@ function showReceiverSection() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showRevokeSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -533,6 +572,7 @@ function showRevokeSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "block"
@@ -543,6 +583,7 @@ function showRevokeSection() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showOwnerSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -555,6 +596,7 @@ function showOwnerSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -565,6 +607,7 @@ function showOwnerSection() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showLoginSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -577,6 +620,7 @@ function showLoginSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -587,6 +631,7 @@ function showLoginSection() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showResultSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -599,6 +644,7 @@ function showResultSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -606,9 +652,10 @@ function showResultSection() {
   lsec.style.display = "none"
   ressec.style.display = "block"
   asec.style.display = "none"
-    asec1.style.display = "none"
+  asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showAdminSection() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -621,6 +668,7 @@ function showAdminSection() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -631,6 +679,7 @@ function showAdminSection() {
   asec1.style.display = "block"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showSection1() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -643,6 +692,7 @@ function showSection1() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -653,6 +703,7 @@ function showSection1() {
   asec1.style.display = "block"
   asec2.style.display = "none"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showSection2() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -665,6 +716,7 @@ function showSection2() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -675,6 +727,7 @@ function showSection2() {
   asec1.style.display = "none"
   asec2.style.display = "block"
   asec3.style.display = "none"
+  resec.style.display = "none"
 }
 function showSection3() {
   let ssec = document.getElementById("senderSectionComponent")
@@ -687,6 +740,7 @@ function showSection3() {
   let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
   let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
   let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
   ssec.style.display = "none"
   rsec.style.display = "none"
   revsec.style.display = "none"
@@ -697,7 +751,33 @@ function showSection3() {
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "block"
+  resec.style.display = "none"
 }
+function showRecoverySection() {
+  let ssec = document.getElementById("senderSectionComponent")
+  let rsec = document.getElementById("receiverSectionComponent")
+  let revsec = document.getElementById("revokeSectionComponent")
+  let osec = document.getElementById("ownerSectionComponent")
+  let lsec = document.getElementById("loginSectionComponent")
+  let ressec = document.getElementById("resultSectionComponent")
+  let asec = document.getElementById("adminSectionComponent")
+  let asec1 = document.getElementById("adminChangeRevokeSectionComponent")
+  let asec2 = document.getElementById("adminChangeOwnerSectionComponent")
+  let asec3 = document.getElementById("adminChangeUpdateSectionComponent")
+  let resec = document.getElementById("recoverySectionComponent")
+  ssec.style.display = "none"
+  rsec.style.display = "none"
+  revsec.style.display = "none"
+  osec.style.display = "none"
+  lsec.style.display = "none"
+  ressec.style.display = "none"
+  asec.style.display = "none"
+  asec1.style.display = "none"
+  asec2.style.display = "none"
+  asec3.style.display = "none"
+  resec.style.display = "block"
+}
+
 // Update clipboard function
 async function updateClipboard() {
   try {
@@ -1362,6 +1442,44 @@ async function adminChangeUpdateOfClipboard(event){
 
     if (response.ok) {
       alert("Update ID updated Successfully!!")
+    }
+    else if(response.status === 400){
+      alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
+    }
+    else if(response.status === 404 || response.status === 410){
+      alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
+might have been deleted or is unavailable")
+    }
+    else if(response.status === 429){
+      alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
+    }
+    else if(response.status === 500){
+      alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
+Some issue might have happened")
+    }
+    else{
+      alert("Some error occurred! Please Check your internet connection!")
+    }
+  }
+  catch(err){
+    alert("Network error! Please Check your internet connection!")
+  }
+}
+async function recoverClipboard(event){
+  try{
+    event.preventDefault()
+    const clipID = document.getElementById("clipboardID1").value
+    const password = document.getElementById("clipPass7").value
+    const recoveryID = document.getElementById("recoveryID1").value
+
+    const response = await fetch("/recover", {
+      method: "PATCH",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `clipID=${clipID}&clipPass=${encodeURIComponent(password)}&recoveryID=${recoveryID}`
+    })
+
+    if (response.ok) {
+      alert("Password changed Successfully!! Clipboard Recovered Successfully!!")
     }
     else if(response.status === 400){
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
