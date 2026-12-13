@@ -8,7 +8,7 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Dec 12, 2026 (for version 1.8.0)  
+Project Timeline: May 14, 2026 - Dec 13, 2026 (for version 1.9.0)  
 
 # Features:
 1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID, owner ID, update ID, admin ID and recovery ID. The revoke ID, owner ID, update ID, admin ID and recovery ID need not be unique.
