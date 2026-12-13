@@ -105,13 +105,14 @@
         <ul style="font-family: monospace; font-size: 16px">
             <li>To reset the form you an press the reset button in the respective section
                 to reset that particular section.</li>
-            <li>If the clipboard ID or password is lost,
-                there is no way of retrieving that.</li>
+            <li>If the clipboard ID is lost,
+                there is no way of retrieving that. But if the password is lost we can use the recovery ID to 
+            gain access to the clipboard. But the level of access we get depends on the other credentials that we have.</li>
             <li>You can send feedback to the developer by clicking the
                 Send Feedback button in the Home Page. It would take you to the
                 Feedback page where you can enter the feedback.</li>
-            <li>Ensure that you have filled all the required fields in the Section - I and Section - II of the Sender
-                Section before you press the Send Text button.</li>
+            <li>Ensure that you have filled all the required fields in the Section - I, Section - II and Section - III 
+                of the Sender Section before you press the Send Text button.</li>
             <li>If you press the Show Password button then the text of the button changes
                 from Show Password to See Now and you can see
                 the password that you have typed for 5.5 seconds. During the view time, you can't
@@ -190,6 +191,18 @@
                 Please note that if the requests exceed the configured limits then those requests will be
                 temporarily rejected. Then try again after a few seconds to perform the operation.
             </li>
+            <li>Admin Tab has been given to perform ID management operations such as the change of update ID, 
+                owner ID, revoke ID and recovery ID to keep the credentials safe. This helps key rotation based on 
+                admin-trigger.
+            </li>
+            <li>
+                All wrong-password attempts in the admin section will also be counted depending on the clipboard's 
+                configuration.
+            </li>
+            <li>If the password is lost, then go to the Recovery Tab enter the clipboard Id and the recovery ID and if both 
+                the details are found to be correct, then the clipboard can be recovered.
+            </li>
+            <li>Rate limiting is implemented in the Admin and Recovery Sections also.</li>
         </ul>
         <br>
         <span class="heading">By using this website you agree to
