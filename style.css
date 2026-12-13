@@ -191,6 +191,11 @@ body {
         color: white;
     }
 
+    #admin-change-recovery-button:hover {
+        background-color: green;
+        color: white;
+    }
+
     #recover-clipboard-button:hover {
         background-color: maroon;
         color: white;
@@ -538,6 +543,35 @@ body {
         color: white;
     }
 
+    #code10 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #code10:hover {
+        background-color: purple;
+        color: white;
+    }
+
+    #welcome10 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #welcome10:hover {
+        background-color: lightblue;
+    }
+
+    #feedback10 {
+        font-size: 16px;
+        font-family: monospace;
+    }
+
+    #feedback10:hover {
+        background-color: green;
+        color: white;
+    }
+
     #revoke-button:hover {
         background-color: red;
         color: white;
@@ -636,6 +670,11 @@ body {
         color: white;
     }
 
+    #showPwd9:hover {
+        background-color: orangered;
+        color: white;
+    }
+
     #senderSectionComponent {
         display: block;
     }
@@ -673,6 +712,10 @@ body {
     }
 
     #adminChangeUpdateSectionComponent{
+        display: none;
+    }
+
+    #adminChangeRecoverySectionComponent{
         display: none;
     }
 
@@ -742,21 +785,28 @@ body {
     }
 
     #adminChangeRevokeTab {
-        width: 100px;
+        width: 115px;
         height: 50px;
         font-size: 16px;
         font-family: monospace;
     }
 
     #adminChangeOwnerTab {
-        width: 100px;
+        width: 115px;
         height: 50px;
         font-size: 16px;
         font-family: monospace;
     }
 
     #adminChangeUpdateTab {
-        width: 100px;
+        width: 115px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+    
+    #adminChangeRecoveryTab {
+        width: 120px;
         height: 50px;
         font-size: 16px;
         font-family: monospace;
@@ -791,6 +841,10 @@ body {
     }
 
     #showPwd8 {
+        width: 130px;
+    }
+
+    #showPwd9 {
         width: 130px;
     }
 

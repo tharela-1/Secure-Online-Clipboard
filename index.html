@@ -219,7 +219,7 @@
             <br>
             <button onclick="copyFn5()" class="actionObj" id="copy5">Copy Update ID</button>
             <br><br>
-            <label for="adminCode" class="listObj">Your admin ID is:
+            <label for="adminCode1" class="listObj">Your admin ID is:
                 <br>
                 <b>NOTE: This ID is important if you want to update the clipboard's revoke ID, owner ID and update ID.
                     You can do that in the Admin Tab.
@@ -227,13 +227,13 @@
             </label>
             <br>
             <input type="number" class="listObj" placeholder="Get the Admin ID here" readonly id="adminCode"
-                name="adminCode">
+                name="adminCode1">
             <br>
             <button onclick="copyFn6()" class="actionObj" id="copy6">Copy Admin ID</button>
             <br><br>
             <label for="recoveryCode" class="listObj">Your recovery ID is:
                 <br>
-                <b>NOTE: This ID is important if you forgot the clipboard's password and you want to reset the 
+                <b>NOTE: This ID is important if you forgot the clipboard's password and you want to reset the
                     password to get access to the clipboard.
                     The level of access how much you get depends on the credentials you have.
                     You can do this in the Recovery Tab.
@@ -666,6 +666,8 @@
                 <button onclick="showSection1()" class="actionObj" id="adminChangeRevokeTab">Change Revoke ID</button>
                 <button onclick="showSection2()" class="actionObj" id="adminChangeOwnerTab">Change Owner ID</button>
                 <button onclick="showSection3()" class="actionObj" id="adminChangeUpdateTab">Change Update ID</button>
+                <button onclick="showSection4()" class="actionObj" id="adminChangeRecoveryTab">Change Recovery
+                    ID</button>
             </div>
             <div class="field" id="adminChangeRevokeSectionComponent">
                 <div class="divSecHead">
@@ -704,11 +706,11 @@
                         Password</button>
                     <br><br>
 
-                    <label for="adminCode" class="listObj">Enter the admin ID(12 - digit)
+                    <label for="adminCode2" class="listObj">Enter the admin ID(12 - digit)
                         <span style="color: red">*</span></label>
                     <br>
 
-                    <input name="adminCode" type="number" required placeholder="Enter Admin ID here" class="listObj"
+                    <input name="adminCode2" type="number" required placeholder="Enter Admin ID here" class="listObj"
                         id="adminID"></input>
                     <br><br>
 
@@ -785,11 +787,11 @@
                         Password</button>
                     <br><br>
 
-                    <label for="adminCode" class="listObj">Enter the admin ID(12 - digit)
+                    <label for="adminCode3" class="listObj">Enter the admin ID(12 - digit)
                         <span style="color: red">*</span></label>
                     <br>
 
-                    <input name="adminCode" type="number" required placeholder="Enter Admin ID here" class="listObj"
+                    <input name="adminCode3" type="number" required placeholder="Enter Admin ID here" class="listObj"
                         id="adminID2"></input>
                     <br><br>
 
@@ -866,11 +868,11 @@
                         Password</button>
                     <br><br>
 
-                    <label for="adminCode" class="listObj">Enter the admin ID(12 - digit)
+                    <label for="adminCode4" class="listObj">Enter the admin ID(12 - digit)
                         <span style="color: red">*</span></label>
                     <br>
 
-                    <input name="adminCode" type="number" required placeholder="Enter Admin ID here" class="listObj"
+                    <input name="adminCode4" type="number" required placeholder="Enter Admin ID here" class="listObj"
                         id="adminID3"></input>
                     <br><br>
 
@@ -910,81 +912,164 @@
                     of it.</span>
                 <br><br>
             </div>
-        </div>
-        <div class="field" id="recoverySectionComponent">
-            <div class="divSecHead">
-                <span class="secHead">Recovery Section</span>
+
+
+            <div class="field" id="adminChangeRecoverySectionComponent">
+                <div class="divSecHead">
+                    <span class="secHead">Change Recovery ID Tab</span>
+                </div>
+                <hr class="line">
+                <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required
+                    fields.</span>
+                <br>
+                <hr class="line">
+                <!---Code Continues -->
+                <form method="POST" onsubmit="adminChangeRecoveryOfClipboard(event)">
+                    <label for="retCode5" class="listObj">Enter the clipboard ID(12 - digit)
+                        <span style="color: red">*</span></label>
+                    <br>
+
+                    <input name="retCode5" type="number" required placeholder="Enter clipboard ID here" class="listObj"
+                        id="clipID7"></input>
+                    <br><br>
+
+                    <label for="retPass5" class="listObj">Enter the password (max 64 characters)
+                        <span style="color: red">*</span></label>
+                    <br>
+                    <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                        the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                        is disabled to prevent accidental changes. After that the password is hidden and you can
+                        edit again.
+                    </b>
+                    <br>
+
+                    <input name="retPass5" type="password" required placeholder="Enter the password here"
+                        class="listObj" oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}"
+                        id="clipPass8" maxlength="64">
+                    </input>
+                    <button type="button" onclick="showPassword9()" class="actionObj" id="showPwd9">Show
+                        Password</button>
+                    <br><br>
+
+                    <label for="adminCode5" class="listObj">Enter the admin ID(12 - digit)
+                        <span style="color: red">*</span></label>
+                    <br>
+
+                    <input name="adminCode5" type="number" required placeholder="Enter Admin ID here" class="listObj"
+                        id="adminID4"></input>
+                    <br><br>
+
+                    <label for="updatedRecoveryCode" class="listObj">Enter the new Recovery ID(12 - digit)
+                        <span style="color: red">*</span></label>
+                    <br>
+
+                    <input name="updatedRecoveryCode" type="number" required placeholder="Enter New Recovery ID here"
+                        class="listObj" id="updatedRecovery"></input>
+                    <br><br>
+
+                    <button class="actionObj" id="admin-change-recovery-button">Change Recovery ID</button>
+                </form>
+                <br><br>
+                <hr class="line">
+                <div class="divSecHead">
+                    <span class="secHead">Links</span>
+                </div>
+                <hr class="line">
+                <br>
+                <span class="heading">Send Feedback to the developer:</span>
+                <button class="actionObj" id="feedback10" onclick="window.location.href='/feedback';">Send
+                    Feedback</button>
+                <br>
+                <span class="heading">See the source code of this website:</span>
+                <button class="actionObj" id="code10"
+                    onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+                    Source Code</button>
+                <br>
+                <span class="heading">Go back to the Welcome Page:</span>
+                <button class="actionObj" id="welcome10" onclick="window.location.href='/welcome';">Welcome
+                    Page</button>
+                <br><br>
+                <span class="heading">By using this website you agree to the
+                    <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
+                        href="/help">License Terms</a>
+                    of it.</span>
+                <br><br>
             </div>
-            <hr class="line">
-            <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.
-            </span>
-            <br>
-            <hr class="line">
-            <form method="POST" onsubmit="recoverClipboard(event)">
-                <label for="clipboardID1" class="listObj">Enter the clipboard ID(12 - digit)
-                    <span style="color: red">*</span></label>
-                <br>
-
-                <input name="clipboardID1" type="number" required placeholder="Enter Clipboard ID here" class="listObj"
-                    id="clipboardID1"></input>
-                <br><br>
-
-                <label for="recoveryCode1" class="listObj">Enter the recovery ID(12 - digit)
-                    <span style="color: red">*</span></label>
-                <br>
-
-                <input name="recoveryCode1" type="number" required placeholder="Enter Recovery ID here" class="listObj"
-                    id="recoveryID1"></input>
-                <br><br>
-
-                <label for="retPass4" class="listObj">Enter the new password that you want to set (max 64 characters)
-                    <span style="color: red">*</span></label>
-                <br>
-                <b style="font-size: 14px;">NOTE: If you press the Show Password button
-                    the password that you have typed is visible for 5.5 seconds. During the view time, editing
-                    is disabled to prevent accidental changes. After that the password is hidden and you can
-                    edit again.
-                </b>
-                <br>
-
-                <input name="retPass4" type="password" required placeholder="Enter the new password here" class="listObj"
-                    oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}" id="clipPass7"
-                    maxlength="64">
-                </input>
-                <button type="button" onclick="showPassword8()" class="actionObj" id="showPwd8">Show
-                    Password</button>
-                <br><br>
-
-
-                <button class="actionObj" id="recover-clipboard-button">Recover Clipboard</button>
-            </form>
-            <br><br>
-            <hr class="line">
-            <div class="divSecHead">
-                <span class="secHead">Links</span>
-            </div>
-            <hr class="line">
-            <br>
-            <span class="heading">Send Feedback to the developer:</span>
-            <button class="actionObj" id="feedback9" onclick="window.location.href='/feedback';">Send
-                Feedback</button>
-            <br>
-            <span class="heading">See the source code of this website:</span>
-            <button class="actionObj" id="code9"
-                onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
-                Source Code</button>
-            <br>
-            <span class="heading">Go back to the Welcome Page:</span>
-            <button class="actionObj" id="welcome9" onclick="window.location.href='/welcome';">Welcome
-                Page</button>
-            <br><br>
-            <span class="heading">By using this website you agree to the
-                <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a
-                    href="/help">License Terms</a>
-                of it.</span>
-            <br><br>
         </div>
-        <script src="script.js"></script>
+    </div>
+    <div class="field" id="recoverySectionComponent">
+        <div class="divSecHead">
+            <span class="secHead">Recovery Section</span>
+        </div>
+        <hr class="line">
+        <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.
+        </span>
+        <br>
+        <hr class="line">
+        <form method="POST" onsubmit="recoverClipboard(event)">
+            <label for="clipboardID1" class="listObj">Enter the clipboard ID(12 - digit)
+                <span style="color: red">*</span></label>
+            <br>
+
+            <input name="clipboardID1" type="number" required placeholder="Enter Clipboard ID here" class="listObj"
+                id="clipboardID1"></input>
+            <br><br>
+
+            <label for="recoveryCode1" class="listObj">Enter the recovery ID(12 - digit)
+                <span style="color: red">*</span></label>
+            <br>
+
+            <input name="recoveryCode1" type="number" required placeholder="Enter Recovery ID here" class="listObj"
+                id="recoveryID1"></input>
+            <br><br>
+
+            <label for="retPass4" class="listObj">Enter the new password that you want to set (max 64 characters)
+                <span style="color: red">*</span></label>
+            <br>
+            <b style="font-size: 14px;">NOTE: If you press the Show Password button
+                the password that you have typed is visible for 5.5 seconds. During the view time, editing
+                is disabled to prevent accidental changes. After that the password is hidden and you can
+                edit again.
+            </b>
+            <br>
+
+            <input name="retPass4" type="password" required placeholder="Enter the new password here" class="listObj"
+                oninput="if(this.value.length>64){this.value = this.value.slice(0,64)}" id="clipPass7" maxlength="64">
+            </input>
+            <button type="button" onclick="showPassword8()" class="actionObj" id="showPwd8">Show
+                Password</button>
+            <br><br>
+
+
+            <button class="actionObj" id="recover-clipboard-button">Recover Clipboard</button>
+        </form>
+        <br><br>
+        <hr class="line">
+        <div class="divSecHead">
+            <span class="secHead">Links</span>
+        </div>
+        <hr class="line">
+        <br>
+        <span class="heading">Send Feedback to the developer:</span>
+        <button class="actionObj" id="feedback9" onclick="window.location.href='/feedback';">Send
+            Feedback</button>
+        <br>
+        <span class="heading">See the source code of this website:</span>
+        <button class="actionObj" id="code9"
+            onclick="window.location.href='https://github.com/tharela-1/Secure-Online-Clipboard';">
+            Source Code</button>
+        <br>
+        <span class="heading">Go back to the Welcome Page:</span>
+        <button class="actionObj" id="welcome9" onclick="window.location.href='/welcome';">Welcome
+            Page</button>
+        <br><br>
+        <span class="heading">By using this website you agree to the
+            <a href="/help">Privacy Policy</a>, the <a href="/help">Terms of Service</a> and the <a href="/help">License
+                Terms</a>
+            of it.</span>
+        <br><br>
+    </div>
+    <script src="script.js"></script>
 </body>
 
 </html>

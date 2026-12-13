@@ -26,6 +26,8 @@ const rlmap12 = new Map() // Update Owner id
 const rlmap13 = new Map() // Update Owner id
 const rlmap14 = new Map() // Update Update id
 const rlmap15 = new Map() // Update Update id
+const rlmap18 = new Map() // Update Recovery id
+const rlmap19 = new Map() // Update Recovery id
 // Recovery Tab Rate Limiting
 const rlmap16 = new Map() // Recover clipboard
 const rlmap17 = new Map() // Recover clipboard
@@ -258,6 +260,31 @@ setInterval(() => {
     if (dateNow >= v.createdAt + Number(process.env.INTERVAL_WRITE_2)) {
       // Use the delete() function to delete that value
       rlmap17.delete(k)
+    }
+  }
+}, Number(process.env.INTERVAL_WRITE_2))
+
+// Clearing the recovery id updation timers
+setInterval(() => {
+  const dateNow = Date.now();
+  for (const [k, v] of rlmap18.entries()) {
+    // We can't we do like Map[0] or Map[key] because Map() doesn't support it
+    // This is the for each loop type
+    if (dateNow >= v.createdAt + Number(process.env.INTERVAL_WRITE_1)) {
+      // Use the delete() function to delete that value
+      rlmap18.delete(k)
+    }
+  }
+}, Number(process.env.INTERVAL_WRITE_1))
+
+setInterval(() => {
+  const dateNow = Date.now();
+  for (const [k, v] of rlmap19.entries()) {
+    // We can't we do like Map[0] or Map[key] because Map() doesn't support it
+    // This is the for each loop type
+    if (dateNow >= v.createdAt + Number(process.env.INTERVAL_WRITE_2)) {
+      // Use the delete() function to delete that value
+      rlmap19.delete(k)
     }
   }
 }, Number(process.env.INTERVAL_WRITE_2))
@@ -860,6 +887,75 @@ function rateLimiter17(req) {
   }
 }
 
+// Rate limiting for the Recovery ID updation in Admin Tab
+function rateLimiter18(req) {
+  try {
+    const dateNow = Date.now()
+    // Task 1: Fetch the IP Address
+    // Fetching in the deployment platform
+    const ipAddress = hashIPAddresses(req.headers[process.env.TAG] || req.socket.remoteAddress)
+
+    // Let's store the count as a parameter count and time of creation as a parameter createdAt
+
+    // Task 2: Check for the record if found, If yes then add 1 to the count if not then set the record with count 1 also if the record existed but window has passed then also then also set the count to 1
+    // Return a boolean value to decide whether can we insert or not
+
+    // Let's print the Map and see what are we getting
+
+    // Assume that false --> allowed and true --> blocked
+
+    const rec = rlmap18.get(ipAddress)
+    if (!rec || dateNow >= rec.createdAt + Number(process.env.INTERVAL_WRITE_1)) {
+      rlmap18.set(ipAddress, { count: 1, createdAt: dateNow })
+      return false
+    }
+    if (rec.count >= Number(process.env.MAX_REQUESTS_WRITE_1)) {
+      return true
+    }
+    rec.count += 1;
+    return false
+  }
+  catch (err) {
+    return true
+  }
+}
+
+function rateLimiter19(req) {
+  try {
+    const dateNow = Date.now()
+    // Task 1: Fetch the IP Address
+    // Fetching in the deployment platform
+    const ipAddress = hashIPAddresses(req.headers[process.env.TAG] || req.socket.remoteAddress)
+    
+
+    // Let's store the count as a parameter count and time of creation as a parameter createdAt
+
+
+
+    // Task 2: Check for the record if found, If yes then add 1 to the count if not then set the record with count 1 also if the record existed but window has passed then also then also set the count to 1
+    // Return a boolean value to decide whether can we insert or not
+
+    // Let's print the Map and see what are we getting
+
+    // Assume that false --> allowed and true --> blocked
+    
+
+    const rec = rlmap19.get(ipAddress)
+    if (!rec || dateNow >= rec.createdAt + Number(process.env.INTERVAL_WRITE_2)) {
+      rlmap19.set(ipAddress, { count: 1, createdAt: dateNow })
+      return false
+    }
+    if (rec.count >= Number(process.env.MAX_REQUESTS_WRITE_2)) {
+      return true
+    }
+    rec.count += 1;
+    return false
+  }
+  catch (err) {
+    return true
+  }
+}
+// ----------------------------------------- Main Functions Statrts ------------------------------------ //
 /* Logic to generate the 12 - digit random number:
 
 Formula: Math.floor(crypto.randomInt(10^11, 10^12))
@@ -2136,6 +2232,141 @@ async function connectDB() {
             return
           }
         })
+      }
+      else if(method === "PATCH" && url === "/adminChangeRecovery"){
+        try{
+          let body = ""
+          req.on("data", (chunk) => {
+            body += chunk
+          })
+          req.on("end", async () => {
+            try{
+              let data = querystring.parse(body)
+              let clipID = data.clipID
+              let password = data.clipPass
+              let adminID = data.adminID
+              let newRecoveryID = data.newRecoveryID
+              if(!clipID || !password || !adminID || !newRecoveryID || password.length<=0 || password.length>64 ||
+                clipID.length!=12 || adminID.length!=12 || newRecoveryID.length!=12){
+                res.writeHead(400, { 'content-type': 'text/plain' })
+                res.end()
+                return
+              }
+              else{
+                clipID = Number(clipID)
+                adminID = Number(adminID)
+                newRecoveryID = Number(newRecoveryID)
+                if(clipID<100000000000 || clipID>=1000000000000 || adminID<100000000000 || adminID>=1000000000000 || 
+                  newRecoveryID<100000000000 || newRecoveryID>=1000000000000){
+                  res.writeHead(400, { 'content-type': 'text/plain' })
+                  res.end()
+                  return
+                }
+                // Rate Limiting
+                if(rateLimiter18(req) || rateLimiter19(req)){
+                  res.writeHead(429, { 'content-type': 'text/plain' })
+                  res.end()
+                  return
+                }
+                else{
+                  // Basic checks have been passed. Now find the record
+                  let rec = await cb.findOne({ clipBoardID: Number(clipID) })
+                  if (!rec) {
+                    res.writeHead(404, { 'content-type': 'text/plain' })
+                    res.end()
+                    return
+                  }
+                  else{
+                    if (Date.now() > rec.expiresAt) {
+                      // Record is there but TTL has been expired
+                      res.writeHead(410, { "Content-Type": "text/plain" })
+                      res.end()
+                      return
+                    }
+                    else{
+                      // Record exists with valid TTL
+                      // Check for matching Admin ID
+                      if(adminID === rec.adminID){
+                        try{
+                          const matchCheck = await bcrypt.compare(password, rec.password)
+                          if(matchCheck){
+                            let recoveryIDHash = hashFunction(String(newRecoveryID)) 
+                            // Password matched
+                            await cb.updateOne({clipBoardID: clipID}, {$set: {recoveryID: recoveryIDHash}})
+                            // Analytics counter updates
+                            await ab.updateOne({param: "recoveryIDupdates"}, {$inc: {count: 1}}, {upsert: true})
+                            // Return HTTP 200 Status Code --- OK
+                            res.writeHead(200, { 'content-type': 'text/plain' })
+                            res.end()
+                            return
+                          }
+                          else{
+                            // Password not matched
+                            // Increment wrong password counter
+                            if(rec.maxWrongPwdCount > 0){
+                              // Increment Counter
+                              rec = await cb.findOneAndUpdate({
+                                clipBoardID: clipID,
+                                wrongPwdCount: { $lt: rec.maxWrongPwdCount }
+                              },
+                                { $inc: { wrongPwdCount: 1 } }, { returnDocument: "after" }
+                              )
+
+                              if (!rec || rec.wrongPwdCount > rec.maxWrongPwdCount) {
+                                await cb.deleteOne({ clipBoardID: clipID })
+                              }
+                              else if (rec.wrongPwdCount === rec.maxWrongPwdCount) {
+                                await cb.deleteOne({ clipBoardID: clipID })
+                                // Analytics of number of clipboards deleted based on wrong
+                                // password count is collected
+                                await ab.updateOne({ param: "clipboardsDeletedBasedOnWrongPasswordCount" },
+                                  { $inc: { count: 1 } }, { upsert: true })
+                              }
+                              res.writeHead(400, { 'content-type': 'text/plain' })
+                              res.end()
+                              return
+                            }
+                            else{
+                              // No need to increment Counter
+                              res.writeHead(400, { 'content-type': 'text/plain' })
+                              res.end()
+                              return
+                            }
+                          }
+                        }
+                        catch(err){
+                          console.log(err)
+                          res.writeHead(500, {'content-type' : 'text/plain'})
+                          res.end()
+                          return
+                        }
+                      }
+                      else{
+                        // Admin ID Not Matched
+                        res.writeHead(404, { 'content-type': 'text/plain' })
+                        res.end()
+                        return
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            catch(err){
+              console.log(err)
+              res.writeHead(500, { 'content-type': 'text/plain' })
+              res.end()
+              return
+            }            
+          })
+        }
+        catch(err){
+          console.log("Came here")
+          console.log(err)
+          res.writeHead(500, { 'content-type': 'text/plain' })
+          res.end()
+          return
+        }
       }
       else {
         res.writeHead(404, { "content-type": 'text/html' })
