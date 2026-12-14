@@ -703,23 +703,23 @@ body {
         display: none;
     }
 
-    #adminChangeRevokeSectionComponent{
+    #adminChangeRevokeSectionComponent {
         display: none;
     }
 
-    #adminChangeOwnerSectionComponent{
+    #adminChangeOwnerSectionComponent {
         display: none;
     }
 
-    #adminChangeUpdateSectionComponent{
+    #adminChangeUpdateSectionComponent {
         display: none;
     }
 
-    #adminChangeRecoverySectionComponent{
+    #adminChangeRecoverySectionComponent {
         display: none;
     }
 
-    #recoverySectionComponent{
+    #recoverySectionComponent {
         display: none;
     }
 
@@ -804,7 +804,7 @@ body {
         font-size: 16px;
         font-family: monospace;
     }
-    
+
     #adminChangeRecoveryTab {
         width: 120px;
         height: 50px;
@@ -878,18 +878,25 @@ body {
         color: blue;
     }
 
-    #showClipUID{
+    #showClipUID {
         color: orangered;
     }
-    
+
+    #downloadCredentials:hover {
+        background-color: green;
+        color: white;
+    }
+
     /* Set scrolling scrollbar if tabs needed more width than screen width*/
-    .tabs{
+    .tabs {
         display: flex;
         flex-wrap: wrap;
     }
-    .tabs button{
+
+    .tabs button {
         flex-shrink: 0;
     }
+
     /*Disables the password view eye symbol from Microsoft Edge and Internet Explorer*/
     input::-ms-reveal {
         display: none;

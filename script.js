@@ -252,7 +252,7 @@ only white spaces.")
         alert("Error 500 - Some DB or Server error might have occurred. Please try later.\
 \nAlso please check your internet connection!")
       }
-      else if(response.status === 503){
+      else if (response.status === 503) {
         alert("Error 503 - Service Unavailable\nPlease try after some time.")
       }
       else {
@@ -584,7 +584,7 @@ function showRevokeSection() {
   osec.style.display = "none"
   lsec.style.display = "none"
   ressec.style.display = "none"
-  asec.style.display = "none"    
+  asec.style.display = "none"
   asec1.style.display = "none"
   asec2.style.display = "none"
   asec3.style.display = "none"
@@ -1396,8 +1396,8 @@ If issue persists, then send feedback to the developer.")
   }
 }
 // Admin Section Endpoint controls
-async function adminChangeRevokeOfClipboard(event){
-  try{
+async function adminChangeRevokeOfClipboard(event) {
+  try {
     event.preventDefault()
     const clipID = document.getElementById("clipID4").value
     const password = document.getElementById("clipPass4").value
@@ -1413,30 +1413,30 @@ async function adminChangeRevokeOfClipboard(event){
     if (response.ok) {
       alert("Revoke ID updated Successfully!!")
     }
-    else if(response.status === 400){
+    else if (response.status === 400) {
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
     }
-    else if(response.status === 404 || response.status === 410){
+    else if (response.status === 404 || response.status === 410) {
       alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
 might have been deleted or is unavailable")
     }
-    else if(response.status === 429){
+    else if (response.status === 429) {
       alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
     }
-    else if(response.status === 500){
+    else if (response.status === 500) {
       alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
 Some issue might have happened")
     }
-    else{
+    else {
       alert("Some error occurred! Please Check your internet connection!")
     }
   }
-  catch(err){
+  catch (err) {
     alert("Network error! Please Check your internet connection!")
   }
 }
-async function adminChangeOwnerOfClipboard(event){
-  try{
+async function adminChangeOwnerOfClipboard(event) {
+  try {
     event.preventDefault()
     const clipID = document.getElementById("clipID5").value
     const password = document.getElementById("clipPass5").value
@@ -1452,30 +1452,30 @@ async function adminChangeOwnerOfClipboard(event){
     if (response.ok) {
       alert("Owner ID updated Successfully!!")
     }
-    else if(response.status === 400){
+    else if (response.status === 400) {
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
     }
-    else if(response.status === 404 || response.status === 410){
+    else if (response.status === 404 || response.status === 410) {
       alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
 might have been deleted or is unavailable")
     }
-    else if(response.status === 429){
+    else if (response.status === 429) {
       alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
     }
-    else if(response.status === 500){
+    else if (response.status === 500) {
       alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
 Some issue might have happened")
     }
-    else{
+    else {
       alert("Some error occurred! Please Check your internet connection!")
     }
   }
-  catch(err){
+  catch (err) {
     alert("Network error! Please Check your internet connection!")
   }
 }
-async function adminChangeUpdateOfClipboard(event){
-  try{
+async function adminChangeUpdateOfClipboard(event) {
+  try {
     event.preventDefault()
     const clipID = document.getElementById("clipID6").value
     const password = document.getElementById("clipPass6").value
@@ -1491,30 +1491,30 @@ async function adminChangeUpdateOfClipboard(event){
     if (response.ok) {
       alert("Update ID updated Successfully!!")
     }
-    else if(response.status === 400){
+    else if (response.status === 400) {
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
     }
-    else if(response.status === 404 || response.status === 410){
+    else if (response.status === 404 || response.status === 410) {
       alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
 might have been deleted or is unavailable")
     }
-    else if(response.status === 429){
+    else if (response.status === 429) {
       alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
     }
-    else if(response.status === 500){
+    else if (response.status === 500) {
       alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
 Some issue might have happened")
     }
-    else{
+    else {
       alert("Some error occurred! Please Check your internet connection!")
     }
   }
-  catch(err){
+  catch (err) {
     alert("Network error! Please Check your internet connection!")
   }
 }
-async function adminChangeRecoveryOfClipboard(event){
-  try{
+async function adminChangeRecoveryOfClipboard(event) {
+  try {
     event.preventDefault()
     const clipID = document.getElementById("clipID7").value
     const password = document.getElementById("clipPass8").value
@@ -1530,30 +1530,30 @@ async function adminChangeRecoveryOfClipboard(event){
     if (response.ok) {
       alert("Recovery ID updated Successfully!!")
     }
-    else if(response.status === 400){
+    else if (response.status === 400) {
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
     }
-    else if(response.status === 404 || response.status === 410){
+    else if (response.status === 404 || response.status === 410) {
       alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
 might have been deleted or is unavailable")
     }
-    else if(response.status === 429){
+    else if (response.status === 429) {
       alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
     }
-    else if(response.status === 500){
+    else if (response.status === 500) {
       alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
 Some issue might have happened")
     }
-    else{
+    else {
       alert("Some error occurred! Please Check your internet connection!")
     }
   }
-  catch(err){
+  catch (err) {
     alert("Network error! Please Check your internet connection!")
   }
 }
-async function recoverClipboard(event){
-  try{
+async function recoverClipboard(event) {
+  try {
     event.preventDefault()
     const clipID = document.getElementById("clipboardID1").value
     const password = document.getElementById("clipPass7").value
@@ -1568,25 +1568,67 @@ async function recoverClipboard(event){
     if (response.ok) {
       alert("Password changed Successfully!! Clipboard Recovered Successfully!!")
     }
-    else if(response.status === 400){
+    else if (response.status === 400) {
       alert("Error 400 - Bad Request\nPlease Check the input credentials and try again.")
     }
-    else if(response.status === 404 || response.status === 410){
+    else if (response.status === 404 || response.status === 410) {
       alert("Error 404 - Not Found\nPlease Check the input credentials and try again.\n Record \
 might have been deleted or is unavailable")
     }
-    else if(response.status === 429){
+    else if (response.status === 429) {
       alert("Error 429 - Too Many Requests\nPlease Try again in a few seconds")
     }
-    else if(response.status === 500){
+    else if (response.status === 500) {
       alert("Error 500 - Internal Server Error\nPlease Try again or check your internet connection.\n\
 Some issue might have happened")
     }
-    else{
+    else {
       alert("Some error occurred! Please Check your internet connection!")
     }
   }
-  catch(err){
+  catch (err) {
     alert("Network error! Please Check your internet connection!")
+  }
+}
+function downloadCredentials() {
+  try {
+    let password = document.getElementById('sendPassword').value
+    let clipboardID = document.getElementById("sendCode").value
+    let updateID = document.getElementById("updateCode").value
+    let revokeID = document.getElementById("revokeCode").value
+    let ownerID = document.getElementById("ownerCode").value
+    let adminID = document.getElementById("adminCode").value
+    let recoveryID = document.getElementById("recoveryCode").value
+    let res = `Clipboard Credentials:\n
+-------------------------------\n
+Password: ${password}\n
+Clipboard ID: ${clipboardID}\n
+Update ID: ${updateID}\n
+Revoke ID: ${revokeID}\n
+Owner ID: ${ownerID}\n
+Admin ID: ${adminID}\n
+Recovery ID: ${recoveryID}`
+    // Create a Blob class object | Blob --> Binary Large Object
+    const blob = new Blob([res], { type: 'text/plain' })
+    // Create an anchor tag
+    const tempLink = document.createElement('a')
+    // Create a url from the blob
+    const url = window.URL.createObjectURL(blob)
+    // add href and download parameter to the anchor tag
+    tempLink.href = url
+    tempLink.download = "clipboardCredentials.txt"
+    // add anchor tag to DOM
+    document.body.appendChild(tempLink)
+    // click the link
+    tempLink.click()
+    // remove anchor tag from the DOM
+    document.body.removeChild(tempLink)
+    // delete the URL
+    URL.revokeObjectURL(url)
+    // alert the user
+    alert("File has been downloaded successfully.")
+  }
+  catch(err){
+    alert("File Download Failed!! Please Try again!!")
   }
 }
