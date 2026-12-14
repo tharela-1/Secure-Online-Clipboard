@@ -8,7 +8,7 @@ Database Used: MongoDB Atlas
 Deployment: This website is deployed on Railway.  
 Deployment URL: https://secure-online-clipboard-production.up.railway.app/  
 
-Project Timeline: May 14, 2026 - Dec 14, 2026 (for version 1.10.0)  
+Project Timeline: May 14, 2026 - Dec 15, 2026 (for version 1.10.1)
 
 # Features:
 1. Each clipboard has a unique 12 - digit clipboard ID and is given a random 12-digit revoke ID, owner ID, update ID, admin ID and recovery ID. The revoke ID, owner ID, update ID, admin ID and recovery ID need not be unique.
@@ -40,7 +40,8 @@ Project Timeline: May 14, 2026 - Dec 14, 2026 (for version 1.10.0)
 27. The AES encryption key pool's number of keys can be configured in the environment variables.
 28. Users can now change the Revoke ID, Owner ID, Update ID and Recovery ID using the admin ID by entering the correct clipboard Id + password + admin ID. If all these are correct then the users can change these IDs.
 29. If users forget the clipboard's password they can recover it using the recovery ID i.e., correct clipboard ID + recovery ID can recover the clipboard, if clipboard exists. Recovering the clipboard refers to resetting of the clipboard's password so that the users can access it with the new password.
- 
+30. Option has been provided in the sender section to download the clipboard's credentials. But this happens only in the client-side and no data is sent to any server to perform this action. Based on the values in the input and output fields only this happens. So if user changes any values in those fields then the details in the file may not be accurate.
+
 # Versions:
 *Ver 1.0.0*: It is the basic version of the project. Only some of the features listed above are implemented. But user has to calculate the TTL in seconds and enter it. Users can enter upto 1000 characters per clipboard.  
 
@@ -94,6 +95,7 @@ Project Timeline: May 14, 2026 - Dec 14, 2026 (for version 1.10.0)
 
 *Ver 1.10.0:* This is the twenty-sixth version of this project. In this version, in the Admin section, Change of Recovery ID permit has been given. Dual layer Rate Limiting has been implemented in this endpoint to prevent misuse of this endpoint. The users can modify the recovery ID also using these details: clipboard ID + password + admin ID. If all are correct then recovery ID also can be changed. This feature was not there till Ver 1.9.0 but now its implemented.
 
+*Ver 1.10.1:* This is the twenty-seventh version of this project. In this version, the option for user downloading the set of all credentials has been provided in the sender section to help the users to manage their credentials easily. Here credentials refer to the clipboard's password and the 6 output IDs that we have generated. Till Ver 1.10.0 only copy operation for credentials was there but now onwards credentials downloading option is also provided to them in the sender section. This feature happens only in the client-side and no data is sent to any server for doing this operation. So it depends entirely on the credential values in the input and output fields and if the user modifies something then the downloaded file may not contain the exact credentials.
 # Limitations:
 1. Caching has not been implemented so all the requests will go to the database directly.
 2. To give the recommendations for the TTL, maximum read count, maximum wrong password attempt count and maximum update count Heuristic Rule-based recommendation system is used. So the generated information may sometimes be inaccurate.
